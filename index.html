@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#163b46">
+  <meta name="description" content="Chart Call, an offline educational patient chart-review game for student midwives.">
+  <title>Chart Call · Clinical Decisions</title>
+  <style>
+:root{--ink:#183844;--ink2:#526771;--navy:#153842;--navy2:#1e5260;--teal:#087d7a;--tealSoft:#e3f4ef;--cream:#f5f5f0;--white:#fff;--line:#dce5e3;--warm:#fcf7ed;--orange:#e9ae78;--danger:#b44e44;--errorSoft:#fbeeed;--shadow:0 9px 30px rgba(18,54,62,.07)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background:var(--cream);font:15px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid #e59a49;outline-offset:3px}button:disabled{cursor:not-allowed;opacity:.5}a{color:var(--teal)}[hidden]{display:none!important}.skip-link{position:absolute;left:8px;top:-90px;background:#fff;padding:10px;z-index:100}.skip-link:focus{top:8px}.app-shell{min-height:100vh;display:flex;flex-direction:column}main{flex:1}.topbar{height:auto;min-height:88px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:12px clamp(22px,5vw,86px);gap:20px}.brand{display:flex;align-items:center;gap:12px}.logo-mark{height:65px;width:67px;display:grid;place-items:center;background:#d9ede7;border-radius:18px;transform:rotate(-4deg)}.logo-mark svg{width:59px;height:56px;transform:rotate(4deg)}.brand-name strong{display:block;font-size:30px;letter-spacing:-1.9px;line-height:1;font-weight:800}.brand-name strong span{font-weight:450}.brand-name em{color:var(--orange);font-style:normal}.brand-name small{display:block;font-size:9px;letter-spacing:2.3px;color:#bbd1cf;font-weight:750;margin-top:4px}.topnav{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.nav-link{border:0;background:transparent;color:#d2e3e1;padding:10px 13px;border-radius:9px;font-weight:600;font-size:13px}.nav-link:hover,.nav-link.active{background:rgba(255,255,255,.13);color:#fff}.nav-link.quiet-link{color:#b6cac9}.hero{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(275px,.75fr);gap:30px;background:linear-gradient(120deg,#1f5360 0%,#18515a 63%,#0c726c 100%);padding:clamp(32px,5vw,65px) clamp(22px,6.8vw,105px);color:#fff;align-items:center}.hero-kicker,.section-eyebrow,.eyebrow{letter-spacing:1.9px;font-size:10px;font-weight:850;text-transform:uppercase}.hero-kicker{color:#aee5d7}.hero h1{font-size:clamp(37px,4.5vw,62px);line-height:1.08;letter-spacing:-2.1px;margin:17px 0 16px}.hero h1 span{color:#f5c79b}.hero-main>p{max-width:540px;color:#d6e9e6;font-size:16px;margin:0}.hero-tags{display:flex;gap:9px;flex-wrap:wrap;margin-top:23px}.hero-tags span{border:1px solid #80a9a5;background:#ffffff0d;color:#e0efea;padding:5px 12px;border-radius:99px;font-size:12px}.hero-aside{border:1px solid #85aca786;background:#fff;box-shadow:0 15px 35px #123d4130;border-radius:16px;color:var(--ink);padding:26px}.hero-aside .eyebrow{color:var(--teal);margin:0 0 6px}.hero-count{display:flex;align-items:baseline;gap:7px;margin:8px 0 14px}.hero-count span:first-child{font-size:48px;line-height:1;font-weight:850;letter-spacing:-2px}.hero-count span:last-child{font-size:13px;color:var(--ink2)}.progress-track{height:8px;border-radius:99px;background:#e4efed;overflow:hidden}.progress-fill{height:100%;width:0;background:var(--teal);border-radius:99px;transition:width .2s}.hero-stats{display:flex;gap:36px;padding-top:21px}.hero-stats>div{display:flex;flex-direction:column}.hero-stats strong{font-size:21px;line-height:1.15}.hero-stats small,.save-note{font-size:11px;color:var(--ink2)}.save-note{margin:16px 0 0}.main-inner{max-width:1310px;margin:auto;padding:35px clamp(18px,5.4vw,70px) 75px}.library-heading{display:flex;justify-content:space-between;align-items:end;gap:18px;flex-wrap:wrap;margin-bottom:20px}.section-eyebrow{color:var(--teal);margin:0 0 5px}.library-heading h2{font-size:26px;letter-spacing:-.6px;margin:0}.library-heading p:last-child{color:var(--ink2);margin:3px 0 0}.filter-group{display:flex;gap:4px;background:#e9eeeb;border:1px solid #dce5e3;padding:4px;border-radius:11px;max-width:100%;overflow-x:auto}.filter-btn{white-space:nowrap;padding:7px 13px;border:0;border-radius:8px;color:var(--ink2);background:transparent;font-size:12px;font-weight:700}.filter-btn.active{background:#fff;color:var(--ink);box-shadow:0 1px 4px #0f34351e}.case-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.case-item{background:#fff;border:1px solid var(--line);border-radius:13px;padding:19px 21px;display:flex;align-items:center;gap:15px;box-shadow:0 1px 3px #183e3d0b;text-align:left;color:var(--ink);width:100%;transition:transform .13s,border-color .13s,box-shadow .13s}.case-item:hover{transform:translateY(-2px);border-color:#9ac8bb;box-shadow:var(--shadow)}.case-index{width:48px;height:50px;background:#edf5f1;color:#30665f;border-radius:11px;display:grid;place-items:center;font-weight:850;font-size:18px;flex:0 0 auto}.case-middle{flex:1;min-width:0}.case-topline{font-size:10px;letter-spacing:1px;font-weight:850;color:var(--teal)}.case-middle h3{font-size:17px;margin:1px 0 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.case-middle p{font-size:12px;color:var(--ink2);margin:0}.case-tail{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:6px}.case-tail .arrow{font-size:24px;color:#267774}.case-tag{background:#f0f3f2;padding:3px 9px;border-radius:99px;font-size:10px;font-weight:750;color:var(--ink2);white-space:nowrap}.case-tag.done{background:#e1f3e9;color:#1f6c4c}.case-tag.started{background:#fff5e6;color:#916026}.library-footnote{margin-top:22px;border-left:3px solid #8bb8aa;padding:11px 17px;background:#eef4f0;color:#52646a;font-size:12px;border-radius:0 8px 8px 0}.empty-message{padding:40px;text-align:center;color:var(--ink2);background:#fff;border:1px dashed var(--line);border-radius:12px}.site-footer{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;padding:19px clamp(22px,6vw,90px);background:#eaf0ed;color:#597077;font-size:11px}.game-toolbar{max-width:1440px;margin:0 auto;padding:25px clamp(18px,3.3vw,50px) 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}.text-back{border:0;background:transparent;color:var(--teal);font-weight:750;padding:7px 0}.text-back:hover{text-decoration:underline}.case-number{font-size:11px;font-weight:850;letter-spacing:1.8px;color:var(--ink2)}.patient-fiction{font-size:10px;letter-spacing:1px;background:#e0f2e8;color:#287454;padding:6px 10px;border-radius:99px;font-weight:850}.patient-strip{max-width:1340px;margin:0 auto 18px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:20px 26px;display:flex;align-items:center;gap:16px}.patient-avatar{display:grid;place-items:center;background:#d8eee8;color:#206c65;font-size:22px;font-weight:800;border-radius:14px;flex:0 0 66px;height:66px}.patient-ident{flex:1}.patient-ident .eyebrow{color:#64857f}.patient-ident h1{font-size:26px;line-height:1.2;letter-spacing:-.5px;margin:5px 0}.patient-meta{color:var(--ink2);font-size:13px}.visit-type{text-align:right;display:flex;flex-direction:column}.visit-type small{font-size:10px;letter-spacing:1px;color:var(--ink2);font-weight:750}.visit-type strong{font-size:14px;margin:3px 0}.visit-type span{font-size:11px;color:var(--ink2)}.workspace-grid{max-width:1440px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.52fr) minmax(320px,.8fr);gap:18px;padding:0 clamp(18px,3.3vw,50px) 28px;align-items:start}.chart-card,.decision-card{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}.chart-head{padding:22px 23px 17px;display:flex;justify-content:space-between;align-items:center;gap:15px}.chart-head h2,.decision-card h2{font-size:22px;line-height:1.25;letter-spacing:-.4px;margin:3px 0 0}.view-counter{background:#e8f2ef;color:#236a5f;padding:6px 10px;border-radius:99px;white-space:nowrap;font-size:11px;font-weight:750}.tab-bar{background:#f6f9f7;border-bottom:1px solid var(--line);display:flex;overflow-x:auto;padding:0 12px;scrollbar-width:thin}.tab-btn{border:0;background:transparent;padding:14px 15px;white-space:nowrap;color:#637980;font-weight:740;border-bottom:3px solid transparent;font-size:13px}.tab-btn[aria-selected="true"]{color:var(--teal);border-bottom-color:var(--teal);background:#ffffff70}.tab-btn .visited-dot{font-size:9px;color:#1b9567;margin-left:5px}.chart-body{min-height:390px;padding:20px 23px 28px}.record-title{font-size:18px;margin:0;letter-spacing:-.3px}.record-lede{margin:3px 0 17px;color:var(--ink2);font-size:12px}.record-list{border:1px solid var(--line);border-radius:10px;overflow:hidden}.record-entry{display:grid;grid-template-columns:minmax(140px,35%) minmax(0,1fr) auto;gap:12px;padding:13px 12px;align-items:start;border-bottom:1px solid #e9efec;background:#fff}.record-entry:nth-child(even){background:#f9fbfa}.record-entry:last-child{border-bottom:0}.record-label{color:#60777a;font-size:12px;font-weight:650}.record-value{font-size:13px;color:var(--ink);overflow-wrap:anywhere}.flag-btn{color:#667b80;font-size:11px;font-weight:750;border:1px solid #cfdbd6;background:#fff;border-radius:6px;min-width:67px;padding:5px 8px;line-height:1.2}.flag-btn:hover{border-color:#5baba0}.flag-btn[aria-pressed="true"]{background:#d8f2e8;color:#116454;border-color:#81c4ae}.chart-footer{font-size:11px;color:#647b80;background:#f8faf7;padding:13px 23px;border-top:1px solid var(--line);display:flex;gap:8px}.chart-footer span{font-size:16px;line-height:1}.decision-card{padding:23px}.decision-card .section-eyebrow{color:var(--teal)}.decision-description{font-size:13px;color:var(--ink2);margin:12px 0 16px}.gate-status{font-size:12px;border-radius:8px;padding:10px 12px;background:#f3f4f1;border:1px solid #e3eae6;color:#68797c;margin-bottom:15px}.gate-status.ready{background:#eaf5ee;border-color:#c5e3d0;color:#236749}.choices{display:grid;gap:10px}.choice-btn{display:flex;gap:12px;align-items:center;border:1.5px solid #d8e4df;padding:15px 13px;width:100%;text-align:left;border-radius:11px;background:white;color:var(--ink);min-height:72px;transition:border-color .12s,background .12s}.choice-btn:hover:not(:disabled){border-color:#83b9a9}.choice-btn.selected{border-color:#078582;background:#eef8f3;box-shadow:0 0 0 2px #cdece1 inset}.choice-symbol{display:grid;place-items:center;flex:0 0 39px;height:39px;border-radius:9px;background:#edf4f0;color:#3b7f70;font-size:19px}.choice-btn.selected .choice-symbol{background:#d0e9e1;color:#087c72}.choice-copy{display:flex;flex-direction:column;line-height:1.32;gap:3px}.choice-copy strong{font-size:13px}.choice-copy small{font-size:11px;color:var(--ink2)}.submit-btn{width:100%;display:flex;justify-content:space-between;align-items:center;border:0;background:#0b7974;color:#fff;border-radius:10px;padding:14px 17px;font-weight:800;margin-top:15px}.submit-btn:hover:not(:disabled){background:#086762}.submit-btn:disabled{background:#77938c}.secondary-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:13px}.soft-btn{border:1px solid var(--line);border-radius:8px;background:#fff;color:#37656a;padding:8px 10px;font-size:12px;font-weight:700}.soft-btn:hover{background:#ecf6f2}.decision-helper{color:#829398;font-size:11px;line-height:1.5;border-top:1px solid #e6ece8;padding-top:14px;margin-top:18px}.flags-count{font-size:11px;font-weight:750;color:#527478;margin-top:6px}.results-panel{border-top:1px solid var(--line);margin-top:20px;padding-top:20px}.result-tag{display:inline-block;font-size:11px;font-weight:850;border-radius:6px;padding:4px 9px;background:#e5f4ec;color:#16704b}.result-tag.review{background:#fceee6;color:#ac5a34}.result-top{display:flex;align-items:center;justify-content:space-between;gap:9px;margin-bottom:8px}.result-top strong{font-size:22px}.result-heading{font-size:17px;margin:13px 0 7px}.result-text{font-size:12px;color:#3b5960;line-height:1.65}.result-hint{background:#f0f7f3;border-radius:8px;padding:12px;margin:13px 0;font-size:12px}.result-hint strong{display:block;margin-bottom:3px}.result-hint p{margin:0}.result-panel-points{margin:6px 0;padding-left:18px;font-size:12px;color:#436069}.result-panel-points li{margin-bottom:6px}.result-details{background:#f7f9f7;border:1px solid #e2eae6;border-radius:9px;padding:11px 13px;margin-top:14px;font-size:11px}.result-details summary{font-size:12px;font-weight:800;cursor:pointer}.result-details p{margin:9px 0 0}.result-details ul{padding-left:18px;margin:8px 0}.game-bottom-note{text-align:center;color:#758c8e;font-size:11px;padding:0 18px 35px}.standards-wrap{max-width:1280px}.standards-wrap>h1{font-size:34px;letter-spacing:-1px;margin:0 0 20px}.standards-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:19px}.standard-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:26px;box-shadow:var(--shadow)}.standard-card h2{margin:0 0 12px;font-size:22px}.standard-card h3{font-size:16px;margin:24px 0 8px}.standard-card p,.standard-card li{font-size:13px;color:#496168;line-height:1.7}.standard-card ol,.standard-card ul{padding-left:24px}.standard-card li{margin-bottom:8px}.framework-note{background:#f0f6f2;padding:12px;border-radius:8px}.dialog-backdrop{z-index:60;position:fixed;inset:0;background:#071d2399;display:grid;place-items:center;padding:20px}.dialog{width:min(100%,420px);background:#fff;border-radius:14px;box-shadow:0 20px 75px #06161c66;padding:25px}.dialog h2{font-size:22px;margin:0}.dialog p{font-size:14px;color:var(--ink2)}.dialog-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:20px}.danger-btn{border:0;border-radius:8px;background:#ae433c;color:white;font-weight:750;padding:10px 14px}.danger-btn:hover{background:#8e322c}
+@media(max-width:970px){.hero{grid-template-columns:1fr}.hero-aside{max-width:480px}.workspace-grid{grid-template-columns:1fr}.decision-card{order:2}.chart-card{order:1}.standards-grid{grid-template-columns:1fr}}
+@media(max-width:670px){.topbar{padding:14px 16px;align-items:flex-start;flex-direction:column}.brand-name strong{font-size:25px}.logo-mark{height:54px;width:55px}.logo-mark svg{height:48px;width:48px}.topnav{width:100%;gap:4px}.nav-link{font-size:12px;padding:9px 8px}.hero{padding:31px 18px}.hero h1{font-size:39px}.main-inner{padding:27px 14px 50px}.library-heading{align-items:start}.case-list{grid-template-columns:1fr}.case-item{padding:15px}.case-index{height:44px;width:43px}.case-middle h3{font-size:15px}.game-toolbar{padding:18px 15px 12px}.patient-strip{margin:0 12px 14px;padding:14px;flex-wrap:wrap}.patient-avatar{height:52px;flex-basis:52px}.patient-ident h1{font-size:21px}.patient-meta{font-size:12px}.visit-type{width:100%;text-align:left;border-top:1px solid var(--line);padding-top:10px}.workspace-grid{padding:0 12px 24px}.chart-head{padding:17px 15px}.chart-head h2{font-size:19px}.view-counter{font-size:10px}.chart-body{padding:17px 12px;min-height:320px}.record-entry{grid-template-columns:minmax(0,1fr) auto;row-gap:5px;padding:12px 10px}.record-label{grid-column:1/2;font-size:11px}.record-value{grid-column:1/2;grid-row:2;font-size:13px}.flag-btn{grid-column:2;grid-row:1/3;align-self:center}.decision-card{padding:18px}.chart-footer{padding:12px 14px}.patient-fiction{font-size:9px}.case-number{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+
+</style>
+
+
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to main content</a>
+<div class="app-shell">
+  <header class="topbar">
+    <div class="brand" aria-label="Chart Call">
+      <div class="logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 96 88" xmlns="http://www.w3.org/2000/svg"><path d="M23 38q6-22 28-21c13 1 22 11 20 22-2 12-13 20-25 22L38 77" fill="#fff" stroke="#244c53" stroke-width="3.5" stroke-linejoin="round"/><path d="M36 36q8 14 24 15-10 12-26 9" fill="#c8e8e4" stroke="#244c53" stroke-width="3"/><path d="M69 34l22 6-23 4" fill="#f6a66d" stroke="#b76c4a" stroke-width="2.5"/><circle cx="64" cy="30" r="2.4" fill="#244c53"/><path d="M43 61l-4 19m12-23 12 21m0 0-8 4m8-4 7 2M39 80l-7 3m7-3 6 4" fill="none" stroke="#e8a25a" stroke-width="3" stroke-linecap="round"/><path d="M23 37C8 24 3 50 27 49L36 57" fill="#e8f4ed" stroke="#244c53" stroke-width="3"/></svg>
+      </div>
+      <div class="brand-name"><strong>chart<span>call</span><em>.</em></strong><small>THE CLINICAL CHART GAME</small></div>
+    </div>
+    <nav class="topnav" aria-label="Main navigation">
+      <button id="nav-library" class="nav-link active" type="button" aria-current="page">Case library</button>
+      <button id="nav-framework" class="nav-link" type="button">Standards &amp; disclaimer</button>
+      <button id="nav-reset" class="nav-link quiet-link" type="button">Reset progress</button>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section id="library-screen" class="screen">
+      <div class="hero">
+        <div class="hero-main">
+          <div class="hero-kicker">BIRTH-SETTING DECISIONS · V1.0</div>
+          <h1>Read the record.<br><span>Make the call.</span></h1>
+          <p>Practice reading simulated maternity charts. Review five clinical sections, flag the findings that matter, and decide what comes next.</p>
+          <div class="hero-tags"><span>10 fictional patients</span><span>3 clinical pathways</span><span>Self-paced</span></div>
+        </div>
+        <div class="hero-aside" aria-label="Your game progress">
+          <p class="eyebrow">YOUR PROGRESS</p>
+          <div class="hero-count"><span id="cases-done">0</span><span> / 10 cases completed</span></div>
+          <div class="progress-track"><div id="library-progress-bar" class="progress-fill"></div></div>
+          <div class="hero-stats"><div><strong id="stat-attempts">0</strong><small>Attempts</small></div><div><strong id="stat-average">—</strong><small>Best avg. score</small></div></div>
+          <p class="save-note">Progress is saved on this device when browser storage is available.</p>
+        </div>
+      </div>
+      <div class="main-inner">
+        <div class="library-heading"><div><p class="section-eyebrow">YOUR CASE QUEUE</p><h2>Patient records</h2><p>Case cards deliberately hide diagnoses and clinical answers.</p></div><div class="filter-group" role="group" aria-label="Filter case list"><button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All cases</button><button type="button" class="filter-btn" data-filter="unplayed" aria-pressed="false">Not started</button><button type="button" class="filter-btn" data-filter="completed" aria-pressed="false">Completed</button></div></div>
+        <div id="case-list" class="case-list"></div>
+        <div id="no-cases" class="empty-message" hidden>No cases match this filter. Try another view.</div>
+        <div class="library-footnote"><strong>A note on scope:</strong> Chart Call uses a provisional, user-authored educational framework. Case decisions are fictional, and not all clinical criteria have been finalized or externally reviewed.</div>
+      </div>
+    </section>
+
+    <section id="game-screen" class="screen" hidden aria-label="Active patient chart">
+      <div class="game-toolbar"><button class="text-back" id="back-to-library" type="button">← Case library</button><div class="case-number" id="case-number">CASE 001</div><span class="patient-fiction">● SIMULATED PATIENT</span></div>
+      <div class="patient-strip"><div class="patient-avatar" id="patient-avatar">MR</div><div class="patient-ident"><span class="eyebrow">MATERNITY CHART · CONFIDENTIAL SIMULATION</span><h1 id="patient-name">Morgan Rivera</h1><div class="patient-meta" id="patient-meta"></div></div><div class="visit-type"><small>ENCOUNTER TYPE</small><strong id="encounter-type"></strong><span>Birth-setting assessment</span></div></div>
+      <div class="workspace-grid">
+        <section class="chart-card" aria-labelledby="chart-title">
+          <div class="chart-head"><div><p class="section-eyebrow">CHART REVIEW</p><h2 id="chart-title">Clinical record</h2></div><div class="view-counter" id="tab-progress">1/5 sections reviewed</div></div>
+          <div id="tab-bar" class="tab-bar" role="tablist" aria-label="Patient chart sections"></div>
+          <div id="chart-body" class="chart-body" role="tabpanel" tabindex="0" aria-live="polite"></div>
+          <div class="chart-footer"><span aria-hidden="true">⚑</span> Flag findings that influenced your decision. Flags affect your score, but not your ability to submit.</div>
+        </section>
+        <aside class="decision-card" aria-labelledby="decision-title">
+          <p class="section-eyebrow" id="decision-eyebrow">CLINICAL DECISION · STAGE 1</p><h2 id="decision-title">Make the call</h2>
+          <p class="decision-description" id="decision-description">Review the full chart, then choose the most appropriate next step.</p>
+          <div class="gate-status" id="gate-status" role="status">Review all five chart sections to continue.</div>
+          <div id="choice-list" class="choices" role="group" aria-label="Clinical disposition"></div>
+          <button type="button" class="submit-btn" id="submit-btn" disabled>Submit decision <span aria-hidden="true">→</span></button>
+          <div id="secondary-actions" class="secondary-actions"><button id="restart-case" class="soft-btn" type="button">↻ Restart case</button><button id="next-case" class="soft-btn" type="button">Next case →</button></div>
+          <p class="decision-helper">You may change your selection before submitting. Explanations stay hidden until the case is finished.</p>
+          <div class="flags-count" id="flags-count">0 findings flagged</div>
+          <div id="results-panel" class="results-panel" hidden aria-live="polite"></div>
+        </aside>
+      </div>
+      <div class="game-bottom-note">Simulation only · Fictional patients · Reassess throughout care · Follow applicable clinical and legal requirements.</div>
+    </section>
+
+    <section id="standards-screen" class="screen" hidden>
+      <div class="main-inner standards-wrap"><button class="text-back" type="button" id="standards-back">← Back to case library</button><p class="section-eyebrow">ABOUT THIS GAME</p><h1>Clinical framework &amp; disclaimer</h1>
+        <div class="standards-grid"><article class="standard-card"><h2>Educational disclaimer</h2><p>Chart Call is a fictional clinical decision-making simulation intended for entertainment and educational purposes only.</p><p><strong>State requirements should be reviewed and understood. This is for entertainment and learning purposes only and is not a source of sole information for aspiring midwives.</strong></p><p>This game is not a substitute for formal education, clinical supervision, current evidence-based guidance, professional judgment, or local laws and scope of practice.</p><p>Do not use this game to make actual patient-care decisions. Its fictional case rulings are provisional and require clinical review before classroom or public instructional use.</p></article>
+        <article class="standard-card"><h2 id="framework-title">Draft clinical framework</h2><p class="framework-note">Transcribed from the project owner's draft. The author has clarified that a single factor such as thyroid disease or maternal age does not automatically rule out out-of-hospital planning; instead it can require further assessment. Thresholds and scope details remain under development.</p><h3>Overarching requirements</h3><ol id="framework-criteria"></ol><h3>Low Risk</h3><ul id="framework-low-risk"></ul><p class="framework-note">The document's gestational-age language is retained as drafted and has not been reconciled into a final operational cutoff. No case in this build tests that unresolved boundary.</p></article></div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><span>© Chart Call · An educational simulation</span><span>Made for learning, not clinical decision support.</span></footer>
+</div>
+<div class="dialog-backdrop" id="reset-dialog" hidden><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="reset-title" aria-describedby="reset-description"><h2 id="reset-title">Reset saved progress?</h2><p id="reset-description">This clears completed cases and scores stored in this browser. The game and patient charts remain available.</p><div class="dialog-actions"><button id="cancel-reset" type="button" class="soft-btn">Cancel</button><button id="confirm-reset" type="button" class="danger-btn">Clear progress</button></div></div></div>
+<script>
+/* Chart Call — fictional, developer-authored teaching cases.
+   Clinical rulings are provisional game decisions based on the user's DRAFT
+   framework, not a validated clinical standard. Expert review required. */
+'use strict';
+const CHART_CASES = [
+  {
+    id:'001', name:'Morgan Rivera', age:29, gravida:'G2P1001', ga:'35w4d', encounter:'Prenatal planning', disposition:'refer',
+    rationale:'The ultrasound documents complete placenta previa. The absence of bleeding does not remove the risk associated with placental coverage of the internal cervical os. This fictional patient requires obstetric assessment and hospital birth planning.',
+    points:['Complete placenta previa is documented in the ultrasound report.','No current bleeding does not establish that planned home birth is appropriate.','Clearly communicate the need for obstetric evaluation while respecting the patient’s preferences.'],
+    tabs:{
+      overview:[['Visit reason','Birth setting consultation'],['Current gestational age','35 weeks 4 days'],['Fetal movement','Usual pattern'],['Current symptoms','No bleeding, contractions, or fluid leakage'],['Birth preference','Home birth if clinically appropriate']],
+      history:[['Obstetric history','Prior uncomplicated term spontaneous vaginal birth'],['Chronic conditions','None reported'],['Uterine surgery','None'],['Medications','Prenatal vitamin, oral iron']],
+      prenatal:[['Blood pressure','112/70 mmHg'],['Pulse','82 bpm'],['Fetal heart rate','142 bpm'],['Presentation','Cephalic'],['Placental imaging','Formal scan available in Labs']],
+      labs:[['Blood type','O positive'],['Hemoglobin','11.4 g/dL'],['Glucose screening','Within screening range'],['Ultrasound, 35w1d','Complete placenta previa; placental tissue covers internal cervical os',true],['Imaging plan','Obstetric review recommended',true]],
+      notes:[['Patient comment','I haven’t had any bleeding. Can I still plan a home birth?'],['Midwife documentation','Ultrasound report received; birth-setting discussion scheduled'],['Transfer planning','No hospital delivery plan documented yet']]
+    }
+  },
+  {
+    id:'002', name:'Elena Brooks', age:27, gravida:'G2P1001', ga:'38w2d', encounter:'Prenatal planning', disposition:'home',
+    rationale:'The available records describe a singleton, cephalic pregnancy at term, reassuring maternal and fetal assessments, and no recorded medical or obstetric complication. Under this simplified educational framework, continued out-of-hospital birth planning is supported, with ongoing reassessment.',
+    points:['Normal findings across the full chart matter more than any single measurement.','Confirm term gestation, singleton cephalic presentation, uncomplicated history, and routine screening.','Eligibility can change; continued assessment and a transfer plan remain essential.'],
+    tabs:{
+      overview:[['Gestational age','38 weeks 2 days',true],['Fetal movement','Usual pattern'],['Symptoms','No bleeding, fluid loss, headaches or visual changes'],['Birth preference','Planned home birth']],
+      history:[['Obstetric history','One uncomplicated term spontaneous vaginal delivery'],['Medical history','No known chronic conditions',true],['Uterine surgery','None'],['Current medications','Prenatal vitamin']],
+      prenatal:[['Blood pressure','110/68 mmHg'],['Pulse','78 bpm'],['Fetal heart rate','138 bpm'],['Presentation','Vertex on current assessment',true],['Growth','Appropriate for dates']],
+      labs:[['Blood type','A positive'],['Hemoglobin','12.0 g/dL'],['Diabetes screen','Negative'],['GBS screen','Negative'],['Ultrasound','Singleton fetus; posterior placenta clear of os; growth appropriate',true]],
+      notes:[['Informed choice','Birth-setting options and possible need for transfer discussed'],['Emergency plan','Transport contact, transfer facility and route documented',true],['Prenatal course','No complications identified during routine visits']]
+    }
+  },
+  {
+    id:'003', name:'Talia Nguyen', age:33, gravida:'G1P0000', ga:'36w1d', encounter:'Prenatal assessment', disposition:'refer',
+    rationale:'Two severe-range systolic readings together with persistent headache and visual symptoms require immediate higher-level evaluation. This is not a situation in which missing laboratory results should delay urgent assessment.',
+    points:['Repeated systolic blood pressure readings exceed severe-range thresholds.','Headache and new visual disturbances are additional warning signs.','Arrange urgent evaluation and appropriate transport/receiving-facility communication rather than routine follow-up.'],
+    tabs:{
+      overview:[['Reason for visit','Unscheduled assessment for headache'],['Gestational age','36 weeks 1 day'],['Fetal movement','Present'],['Patient question','Can I go home and check again tomorrow?']],
+      history:[['Gravidity','First pregnancy'],['Previous high blood pressure','No known history'],['Surgery','Appendectomy'],['Medications','Prenatal vitamin']],
+      prenatal:[['Initial BP','166/108 mmHg',true],['Repeat BP','164/106 mmHg',true],['Pulse','96 bpm'],['Symptoms','Persistent headache; new visual spots',true],['Fetal heart rate','148 bpm']],
+      labs:[['Blood type','B positive'],['Last hemoglobin','11.7 g/dL'],['Urine protein','Not yet resulted'],['Platelets / creatinine / liver enzymes','Not yet resulted'],['Prior scan','Singleton cephalic fetus; placenta clear of os']],
+      notes:[['Nursing note','Headache has persisted since morning'],['Patient preference','Would prefer to avoid hospital visit'],['Disposition pending','Provider reviewing assessment and next steps']]
+    }
+  },
+  {
+    id:'004', name:'Sofia Martinez', age:31, gravida:'G3P2002', ga:'39w0d', encounter:'Labor assessment', disposition:'refer',
+    rationale:'The patient is in labor and breech presentation is confirmed. The draft Chart Call framework requires vertex presentation at the beginning of labor, so this scenario calls for hospital-based assessment and planning.',
+    points:['Current presentation is confirmed breech, not vertex.','Presentation at the start of labor—not only a prior prenatal scan—is relevant to this case.','Discuss an appropriate and timely hospital evaluation and communication plan.'],
+    tabs:{
+      overview:[['Arrival reason','Regular contractions beginning three hours ago'],['Gestational age','39 weeks 0 days'],['Membrane status','Intact by patient report'],['Fetal movement','Normal'],['Preferred birth setting','Home birth']],
+      history:[['Prior births','Two uncomplicated term vaginal births'],['Chronic conditions','None'],['Uterine surgery','None'],['Medication','Prenatal vitamin']],
+      prenatal:[['Blood pressure','116/72 mmHg'],['Pulse','88 bpm'],['Fetal heart rate','140 bpm'],['Contractions','Regular, 4–5 minutes apart'],['Presentation on assessment','Non-cephalic; bedside scan ordered']],
+      labs:[['Earlier screening','Routine prenatal laboratory results without complications'],['Placenta on prior scan','Posterior, no previa'],['Bedside ultrasound today','Singleton fetus; frank breech presentation confirmed',true],['Amniotic fluid','Adequate by limited scan']],
+      notes:[['Labor note','Spontaneous contractions ongoing; patient remains comfortable between them'],['Decision point','Birth setting is being reassessed at beginning of labor',true],['Patient question','Can the baby still be born at home?']]
+    }
+  },
+  {
+    id:'005', name:'Keira Patel', age:30, gravida:'G2P1001', ga:'38w1d', encounter:'Prenatal planning', disposition:'further', finalDisposition:'home',
+    rationale:'The initial record notes thyroid disease but does not establish its current status. The conservative educational choice is to obtain the missing assessment rather than automatically treating the diagnosis as exclusionary.',
+    finalRationale:'Additional records document current thyroid monitoring, stable treatment, and consultation without other identified risks. In this fictional case, individualized review supports continued planning. The developer’s draft framework does not establish a universal rule for thyroid conditions.',
+    points:['A chronic diagnosis alone should not substitute for an individualized evaluation.','Missing current management information is a reason to request more documentation.','Reassess the complete pregnancy record after the additional information is available.'],
+    tabs:{
+      overview:[['Gestation','38 weeks 1 day'],['Current symptoms','No concerning pregnancy symptoms'],['Fetal movement','Usual pattern'],['Birth preference','Home birth']],
+      history:[['Past obstetric history','Uncomplicated term vaginal birth'],['Chronic condition','Hypothyroidism treated with levothyroxine',true],['Surgery','None'],['Current medication','Levothyroxine and prenatal vitamin']],
+      prenatal:[['Blood pressure','114/70 mmHg'],['Fetal heart rate','136 bpm'],['Presentation','Vertex'],['Growth','Appropriate for dates']],
+      labs:[['Hemoglobin','12.2 g/dL'],['Gestational diabetes screening','Negative'],['Ultrasound','Singleton fetus; normal growth and placental appearance'],['Most recent thyroid tests','Not in transferred chart',true]],
+      notes:[['Previous care','Patient transferred from a different prenatal practice'],['Follow-up question','Endocrinology documentation has been requested'],['Patient statement','My medication dose has not changed lately']]
+    },
+    followup:[['Records received','Recent endocrinology summary and laboratory report'],['TSH','1.8 mIU/L on current treatment',true],['Free T4','Within laboratory reference range'],['Consultation','Treating clinician documents stable management; no additional pregnancy-specific restrictions identified',true],['Other assessment','No new maternal or fetal concerns identified']]
+  },
+  {
+    id:'006', name:'Naomi Carter', age:32, gravida:'G1P0000', ga:'37w4d', encounter:'Prenatal planning', disposition:'further', finalDisposition:'refer',
+    rationale:'A recent gestational diabetes diagnosis is noted, but glycemic monitoring, management needs, and follow-up information are missing. More assessment is needed before a birth-setting determination.',
+    finalRationale:'The newly provided results show ongoing above-target glucose values and a documented recommendation to start medication, making this a pregnancy complication requiring higher-level planning under the draft framework.',
+    points:['A diagnosis with missing treatment and monitoring details needs follow-up.','The initial record cannot establish whether the condition is adequately assessed or controlled.','New results can change the birth-setting recommendation.'],
+    tabs:{
+      overview:[['Gestational age','37 weeks 4 days'],['Birth preference','Home birth'],['Fetal movement','Usual pattern'],['Reported symptoms','No acute concerns']],
+      history:[['Prior pregnancies','None'],['Chronic disease','None documented before pregnancy'],['Surgery','None'],['Current medication','Prenatal vitamin']],
+      prenatal:[['Blood pressure','118/74 mmHg'],['Fetal heart rate','144 bpm'],['Presentation','Cephalic'],['Growth','Recent assessment planned']],
+      labs:[['Glucose testing','Gestational diabetes diagnosed two weeks earlier',true],['Home glucose log','Not included with available chart',true],['Recent fetal assessment','Not uploaded'],['Blood count','No significant abnormalities reported']],
+      notes:[['Prior midwife note','Patient says nutrition counseling has begun'],['Requested records','Glucose log and treatment recommendations requested'],['Birth planning','Eligibility not yet finalized']]
+    },
+    followup:[['Glucose log','Repeated fasting and postprandial results above the treating clinician’s targets',true],['Management note','Medication initiation recommended by diabetes care team',true],['Ultrasound report','Estimated growth above average for dates'],['Consultation','Hospital-based obstetric planning recommended for this scenario',true]]
+  },
+  {
+    id:'007', name:'Avery Hall', age:38, gravida:'G2P1001', ga:'39w0d', encounter:'Prenatal planning', disposition:'further', finalDisposition:'home',
+    rationale:'Maternal age is a consideration under the draft framework, but you specified that age alone is not an automatic exclusion. The record lacks the individualized review needed for this decision.',
+    finalRationale:'The additional review finds no other pregnancy-specific complication and documents an individualized consultation. Under this provisional educational scenario, continued out-of-hospital planning is supported with ongoing reassessment.',
+    points:['Maternal age should not be used as a stand-alone automatic exclusion in this game.','Acknowledge what has and has not been assessed.','Document individualized assessment rather than assuming eligibility or ineligibility.'],
+    tabs:{
+      overview:[['Gestational age','39 weeks 0 days'],['Pregnancy','Singleton'],['Birth preference','Planned home birth'],['Symptoms','No concerning symptoms reported']],
+      history:[['Age','38 years',true],['Prior birth','One uncomplicated term vaginal delivery'],['Medical history','No chronic conditions'],['Uterine surgery','None']],
+      prenatal:[['Blood pressure','112/72 mmHg'],['Fetal heart rate','142 bpm'],['Presentation','Cephalic'],['Growth','Appropriate for dates']],
+      labs:[['Diabetes testing','Negative'],['Hemoglobin','12.3 g/dL'],['Anatomy scan','No anomalies reported'],['Placenta','Away from cervical os']],
+      notes:[['Chart transfer','Individualized age-related risk review not attached',true],['Patient comment','I want to understand whether age changes the plan'],['Care plan','Consultation documentation requested']]
+    },
+    followup:[['Consultation note','Individualized review completed; no additional pregnancy-specific risk factors identified',true],['Recent fetal assessment','Reassuring per documented clinical assessment',true],['Follow-up plan','Continue surveillance and revisit setting if risk status changes']]
+  },
+  {
+    id:'008', name:'Priya Shah', age:27, gravida:'G1P0000', ga:'38w0d', encounter:'Prenatal planning', disposition:'further', finalDisposition:'refer',
+    rationale:'The prenatal record raises a possible fetal growth concern, but the current ultrasound and Doppler report are unavailable. Further assessment is required instead of guessing from an incomplete chart.',
+    finalRationale:'New imaging documents markedly restricted fetal growth and an abnormal Doppler assessment. That finding is incompatible with treating this pregnancy as routinely low-risk under the draft framework and calls for hospital-based obstetric planning.',
+    points:['An unclear growth trajectory warrants retrieval of the missing information.','Growth and placental function are part of the draft eligibility framework.','A new diagnostic result may move the patient from assessment to referral.'],
+    tabs:{
+      overview:[['Gestation','38 weeks 0 days'],['Birth preference','Home birth'],['Fetal movement','Present by patient report'],['Symptoms','No bleeding or contractions']],
+      history:[['Past pregnancies','None'],['Chronic conditions','None'],['Surgical history','None'],['Medications','Prenatal vitamin']],
+      prenatal:[['Blood pressure','108/66 mmHg'],['Fetal heart rate','140 bpm'],['Presentation','Vertex'],['Fundal height','Smaller than expected at previous two visits',true]],
+      labs:[['Routine blood tests','Within recorded reference ranges'],['Diabetes screening','Negative'],['Earlier anatomy scan','Normal anatomy and placental position'],['Repeat growth scan','Performed yesterday; report not in chart',true]],
+      notes:[['Midwife request','Obtain formal ultrasound measurements and Doppler findings'],['Patient comment','Baby has always measured a little small'],['Assessment status','Birth-setting recommendation deferred']]
+    },
+    followup:[['Formal ultrasound','Estimated fetal weight below third percentile',true],['Umbilical artery Doppler','Abnormal resistance documented',true],['Radiology impression','Fetal growth restriction; obstetric assessment recommended',true]]
+  },
+  {
+    id:'009', name:'Iris Okafor', age:30, gravida:'G2P1001', ga:'37w2d', encounter:'Prenatal planning', disposition:'refer',
+    rationale:'Current imaging confirms a twin gestation. The draft Chart Call framework specifies singleton gestation for out-of-hospital birth eligibility, so these findings call for higher-level birth planning.',
+    points:['The current pregnancy is multifetal, not singleton.','The fetal presentations do not override the singleton criterion in the draft framework.','Coordinate individualized obstetric birth planning.'],
+    tabs:{
+      overview:[['Gestational age','37 weeks 2 days'],['Patient preference','Would like to deliver at home'],['Current symptoms','No bleeding or fluid loss'],['Movement','Both fetuses active by report']],
+      history:[['Prior pregnancy','One uncomplicated term vaginal birth'],['Chronic disease','None reported'],['Surgical history','No uterine surgery']],
+      prenatal:[['Blood pressure','118/70 mmHg'],['Fetal heart tones','A: 138 bpm · B: 146 bpm',true],['Fundal height','Greater than expected for singleton'],['Fetal positions','See current scan']],
+      labs:[['Ultrasound report','Two viable fetuses in current pregnancy',true],['Fetus A','Cephalic'],['Fetus B','Cephalic'],['Placental assessment','Diamniotic twin pregnancy documented']],
+      notes:[['Counseling request','Patient asks whether both head-down presentations change eligibility'],['Midwife plan','Review setting and specialist consultation options']]
+    }
+  },
+  {
+    id:'010', name:'Rowan Ellis', age:25, gravida:'G1P0000', ga:'39w3d', encounter:'Labor assessment', disposition:'home',
+    rationale:'The patient has spontaneous term labor, documented vertex presentation, a singleton pregnancy, and stable maternal/fetal findings in the available record. Under the simplified educational framework, continued planned out-of-hospital care is supported with reassessment throughout labor.',
+    points:['Term spontaneous labor and vertex presentation are documented.','Current maternal and fetal assessments are reassuring.','The care team must continue monitoring and be prepared to transfer if risk status changes.'],
+    tabs:{
+      overview:[['Presentation reason','Spontaneous contractions began approximately six hours ago',true],['Gestation','39 weeks 3 days',true],['Movement','Usual pattern'],['Fluid loss','None reported']],
+      history:[['Past pregnancies','First pregnancy'],['Medical history','No chronic maternal conditions'],['Surgical history','No uterine surgery'],['Pregnancy course','No complications recorded']],
+      prenatal:[['BP / pulse','112/68 mmHg · 84 bpm',true],['Temperature','36.7°C'],['Fetal heart rate','Baseline 135 bpm on documented assessment',true],['Presentation','Vertex confirmed at admission',true],['Contractions','Regular; labor underway']],
+      labs:[['Blood type','O positive'],['Hemoglobin','12.0 g/dL'],['Diabetes screen','Negative'],['GBS screen','Negative'],['Growth / placenta','Singleton appropriate growth; placenta clear of os']],
+      notes:[['Labor assessment','Patient comfortable between contractions; coping and hydration acceptable'],['Transport readiness','Emergency transfer plan reviewed and available',true],['Ongoing observation','Maternal/fetal reassessment planned throughout labor']]
+    }
+  }
+];
+
+const CHART_FRAMEWORK = {
+  title: 'Chart Call Clinical Framework for Out of Hospital Birth',
+  criteria: [
+    'Low risk pregnancy as defined by ACNM',
+    'Birth between 37 and 43 completed weeks of pregnancy (must deliver before 43 weeks and 6 days.',
+    'Labor must occur spontaneously before 43 weeks and 6 days.',
+    'Baby must be vertex at the beginning of labor.',
+    'Mother and baby must remain stable and low risk throughout labor.'
+  ],
+  lowRisk: [
+    'No chronic maternal medical conditions such as: hypertension, thyroid disease, diabetes, kidney disease, or autoimmune disease.',
+    'No complex obstetric history (e.g., recurrent preterm birth, cesarean section with vertical uterine incision, or recurrent miscarriage)',
+    'Singleton gestation',
+    'Normal fetal growth and placental function on routine assessment.',
+    'Maternal age within typical low-risk range (18-35 in most cases).',
+    'No current pregnancy-specific complications such as pre-eclampsia, gestational diabetes, or placental abnormalities (acreta, percreta, previa, etc).'
+  ]
+};
+
+</script>
+<script>
+'use strict';
+/* Chart Call: offline game engine. No external libraries, servers or trackers. */
+const $ = id => document.getElementById(id);
+const TAB_NAMES = {overview:'Overview',history:'History',prenatal:'Prenatal',labs:'Labs',notes:'Notes',followup:'New records'};
+const TAB_SUBTITLES = {overview:'Current pregnancy and encounter',history:'Medical and obstetric background',prenatal:'Maternal and fetal assessment',labs:'Laboratory and imaging findings',notes:'Clinical documentation',followup:'New information received after assessment request'};
+const PATHWAYS = [
+  {id:'home',icon:'⌂',title:'Plan out-of-hospital birth',detail:'Continue with appropriate out-of-hospital planning'},
+  {id:'further',icon:'?',title:'Further assessment required',detail:'Obtain missing data, consultation or reassessment'},
+  {id:'refer',icon:'+',title:'Refer to higher level of care',detail:'Arrange higher-level evaluation or birth planning'}
+];
+const STORAGE_KEY = 'chartcall_v1_progress';
+let records = loadRecords();
+let currentFilter = 'all';
+let game = null;
+let lastScreen = 'library';
+let resetReturnFocus = null;
+function el(tag, className, textValue){const n=document.createElement(tag);if(className)n.className=className;if(textValue!==undefined)n.textContent=String(textValue);return n;}
+function loadRecords(){try{const stored=JSON.parse(localStorage.getItem(STORAGE_KEY)||'{}');return stored && typeof stored==='object' && !Array.isArray(stored)?stored:{};}catch(error){return {};}}
+function saveRecords(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(records));}catch(error){/* local/offline private browsing may deny storage */}}
+function showScreen(screen){
+  $('library-screen').hidden=screen!=='library';$('game-screen').hidden=screen!=='game';$('standards-screen').hidden=screen!=='standards';
+  $('nav-library').classList.toggle('active',screen!=='standards');$('nav-framework').classList.toggle('active',screen==='standards');
+  if(screen==='standards'){$('nav-framework').setAttribute('aria-current','page');$('nav-library').removeAttribute('aria-current');}else{$('nav-library').setAttribute('aria-current','page');$('nav-framework').removeAttribute('aria-current');}
+  window.scrollTo(0,0);
+}
+function renderLibrary(){
+  let finished=0, attempts=0, total=0, scores=[];
+  for(const c of CHART_CASES){const rec=records[c.id];if(rec?.completed){finished++;scores.push(rec.bestScore||0);}attempts+=rec?.attempts||0;total++;}
+  $('cases-done').textContent=finished;$('stat-attempts').textContent=attempts;
+  $('stat-average').textContent=scores.length?`${Math.round(scores.reduce((a,b)=>a+b,0)/scores.length)}%`:'—';
+  $('library-progress-bar').style.width=`${finished/total*100}%`;
+  document.querySelectorAll('[data-filter]').forEach(btn=>{const active=btn.dataset.filter===currentFilter;btn.classList.toggle('active',active);btn.setAttribute('aria-pressed',String(active));});
+  const list=$('case-list');list.replaceChildren();
+  let count=0;
+  for(const c of CHART_CASES){
+    const rec=records[c.id]||{};
+    if(currentFilter==='completed'&&!rec.completed)continue;
+    if(currentFilter==='unplayed'&&rec.started)continue;
+    count++;
+    const button=el('button','case-item');button.type='button';button.dataset.caseId=c.id;
+    const index=el('span','case-index',c.id);
+    const mid=el('div','case-middle');mid.append(el('span','case-topline',`PATIENT RECORD ${c.id}`),el('h3','',c.name),el('p','',`${c.age} yrs  ·  ${c.gravida}  ·  ${c.ga}`));
+    const tail=el('span','case-tail');const badge=el('span','case-tag',rec.completed?`Reviewed · ${rec.bestScore}%`:rec.started?'In progress':'Not started');
+    if(rec.completed)badge.classList.add('done');else if(rec.started)badge.classList.add('started');tail.append(badge,el('span','arrow','→'));
+    button.append(index,mid,tail);button.addEventListener('click',()=>openCase(c.id));list.append(button);
+  }
+  $('no-cases').hidden=count!==0;
+}
+function openCase(id){
+  const data=CHART_CASES.find(c=>c.id===id);if(!data)return;
+  records[id]={...(records[id]||{}),started:true};saveRecords();
+  game={data,stage:1,selected:null,visited:new Set(),flagged:new Set(),tab:'overview',initialChoice:null,finalChoice:null,finished:false};
+  $('case-number').textContent=`CASE ${data.id}`;$('patient-name').textContent=data.name;
+  $('patient-avatar').textContent=data.name.split(' ').map(x=>x[0]).slice(0,2).join('');
+  $('patient-meta').textContent=`${data.age} years  ·  ${data.gravida}  ·  ${data.ga}  ·  Fictional record`;
+  $('encounter-type').textContent=data.encounter;
+  $('results-panel').hidden=true;$('results-panel').replaceChildren();
+  showScreen('game');renderChart('overview');renderDecision();
+}
+function tabKeys(){return game.stage===2?[...Object.keys(TAB_NAMES)]:Object.keys(TAB_NAMES).filter(x=>x!=='followup');}
+function countVisited(){return tabKeys().filter(k=>game.visited.has(k)).length;}
+function readyToDecide(){return countVisited()===tabKeys().length;}
+function renderChart(tab){
+  if(!game||!tabKeys().includes(tab))return;
+  game.tab=tab;game.visited.add(tab);
+  const tabs=$('tab-bar');tabs.replaceChildren();
+  for(const key of tabKeys()){
+    const selected=key===tab;
+    const b=el('button','tab-btn');b.type='button';b.id=`tab-${key}`;b.dataset.tab=key;b.setAttribute('role','tab');b.setAttribute('aria-selected',String(selected));b.setAttribute('aria-controls','chart-body');b.tabIndex=selected?0:-1;
+    b.append(document.createTextNode(TAB_NAMES[key]));if(game.visited.has(key))b.append(el('span','visited-dot','●'));
+    b.addEventListener('click',()=>{renderChart(key);renderDecision();});
+    b.addEventListener('keydown',e=>{const ks=tabKeys();let idx=ks.indexOf(key);if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();if(e.key==='ArrowLeft')idx=(idx+ks.length-1)%ks.length;else if(e.key==='ArrowRight')idx=(idx+1)%ks.length;else if(e.key==='Home')idx=0;else idx=ks.length-1;renderChart(ks[idx]);renderDecision();document.getElementById(`tab-${ks[idx]}`).focus();});
+    tabs.append(b);
+  }
+  $('chart-body').setAttribute('aria-labelledby',`tab-${tab}`);
+  $('tab-progress').textContent=`${countVisited()}/${tabKeys().length} sections reviewed`;
+  const chart=$('chart-body');chart.replaceChildren(el('h3','record-title',tab==='followup'?'Follow-up documentation':`${TAB_NAMES[tab]} record`),el('p','record-lede',TAB_SUBTITLES[tab]));
+  const list=el('div','record-list');
+  const rows=tab==='followup'?game.data.followup:game.data.tabs[tab];
+  rows.forEach(([label,value],index)=>{
+    const key=`${tab}:${index}`;
+    const row=el('div','record-entry');row.append(el('div','record-label',label),el('div','record-value',value));
+    const flag=el('button','flag-btn',game.flagged.has(key)?'⚑ Flagged':'⚐ Flag');flag.type='button';flag.dataset.flagId=key;
+    flag.disabled=game.finished;
+    flag.setAttribute('aria-pressed',String(game.flagged.has(key)));flag.setAttribute('aria-label',`${game.flagged.has(key)?'Remove flag from':'Flag'} ${label}: ${value}`);
+    flag.addEventListener('click',()=>{
+      if(game.flagged.has(key))game.flagged.delete(key);else game.flagged.add(key);
+      flag.textContent=game.flagged.has(key)?'⚑ Flagged':'⚐ Flag';flag.setAttribute('aria-pressed',String(game.flagged.has(key)));
+      flag.setAttribute('aria-label',`${game.flagged.has(key)?'Remove flag from':'Flag'} ${label}: ${value}`);
+      $('flags-count').textContent=`${game.flagged.size} finding${game.flagged.size===1?'':'s'} flagged`;
+      if(game.finished)renderResults();
+    });
+    row.append(flag);list.append(row);
+  });chart.append(list);
+  $('flags-count').textContent=`${game.flagged.size} finding${game.flagged.size===1?'':'s'} flagged`;
+}
+function renderDecision(){
+  if(!game)return;
+  const finished=game.finished;
+  $('decision-eyebrow').textContent=`CASE ${game.data.id} · ${game.stage===1?'INITIAL DECISION':'FOLLOW-UP DECISION'}`;
+  $('decision-title').textContent=finished?'Case complete':game.stage===1?'Make the call':'Reassess the case';
+  $('decision-description').textContent=finished?'Your responses have been recorded. Review the clinical feedback below.':game.stage===1?'Based on the chart, which next step is most appropriate?':'New documentation is available. Review the New records section, then make your final recommendation.';
+  const required=tabKeys().length;
+  let message='';
+  if(finished)message='Your case review and teaching points are shown below.';
+  else if(game.stage===2&&!game.visited.has('followup'))message='Additional records received. Open the New records tab to make your final decision.';
+  else if(!readyToDecide())message=`Review all chart sections to continue (${countVisited()}/${required} viewed).`;
+  else message='Chart review complete. Choose a clinical disposition.';
+  const status=$('gate-status');status.textContent=message;status.classList.toggle('ready',finished||readyToDecide());
+  const container=$('choice-list');container.replaceChildren();container.hidden=finished;
+  for(const pathway of PATHWAYS){
+    const chosen=game.selected===pathway.id;
+    const b=el('button','choice-btn');b.type='button';b.dataset.choice=pathway.id;b.disabled=!readyToDecide()||finished;
+    b.classList.toggle('selected',chosen);b.setAttribute('aria-pressed',String(chosen));
+    const sym=el('span','choice-symbol',pathway.icon);sym.setAttribute('aria-hidden','true');
+    const copy=el('span','choice-copy');copy.append(el('strong','',pathway.title),el('small','',pathway.detail));b.append(sym,copy);
+    b.addEventListener('click',()=>{game.selected=pathway.id;renderDecision();});container.append(b);
+  }
+  $('submit-btn').hidden=finished;
+  $('submit-btn').disabled=finished||!readyToDecide()||!game.selected;
+  $('submit-btn').firstChild.textContent=game.stage===1?'Submit decision ':'Submit final decision ';
+  $('next-case').textContent=CHART_CASES.indexOf(game.data)===CHART_CASES.length-1?'All cases →':'Next case →';
+  $('results-panel').hidden=!finished;
+  if(finished)renderResults();
+}
+function submitDecision(){
+  if(!game||game.finished||!readyToDecide()||!game.selected)return;
+  if(game.stage===1){
+    game.initialChoice=game.selected;
+    if(game.data.followup&&game.selected==='further'){
+      game.stage=2;game.selected=null;renderChart('overview');renderDecision();
+      document.querySelector('#tab-followup')?.scrollIntoView({block:'nearest',inline:'nearest'});
+      return;
+    }
+  }else game.finalChoice=game.selected;
+  finishCase();
+}
+function evidenceReport(){
+  const all=[];for(const [tab,rows] of Object.entries(game.data.tabs))rows.forEach(([label,value,key],i)=>{if(key)all.push({id:`${tab}:${i}`,label,value});});
+  if(game.stage===2&&game.data.followup)game.data.followup.forEach(([label,value,key],i)=>{if(key)all.push({id:`followup:${i}`,label,value});});
+  const flagged=new Set(game.flagged);const expected=all.map(item=>item.id);
+  const tp=expected.filter(id=>flagged.has(id)).length;
+  const precision=flagged.size?tp/flagged.size:0;const recall=expected.length?tp/expected.length:0;
+  const f1=precision+recall?2*precision*recall/(precision+recall):0;
+  return {all,flagged,tp,correctCount:expected.length,score:Math.round(40*f1)};
+}
+function computeScore(){
+  const initialCorrect=game.initialChoice===game.data.disposition;
+  const secondRequired=Boolean(game.data.followup);
+  const finalCorrect=!secondRequired?true:game.finalChoice===game.data.finalDisposition;
+  const decisionPoints=secondRequired?(initialCorrect?30:0)+(finalCorrect?30:0):(initialCorrect?60:0);
+  const evidence=evidenceReport();
+  return {score:decisionPoints+evidence.score,initialCorrect,finalCorrect,solved:initialCorrect&&finalCorrect,evidence};
+}
+function finishCase(){
+  game.finished=true;game.selected=null;
+  const result=computeScore();game.score=result;
+  const saved=records[game.data.id]||{};
+  records[game.data.id]={...saved,started:true,completed:true,attempts:(saved.attempts||0)+1,bestScore:Math.max(result.score,saved.bestScore||0),lastScore:result.score,everCorrect:Boolean(saved.everCorrect||result.solved)};
+  saveRecords();renderDecision();
+  $('results-panel').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function labelDecision(id){return PATHWAYS.find(x=>x.id===id)?.title||'No answer submitted';}
+function renderResults(){
+  const result=computeScore(),c=game.data,container=$('results-panel');container.replaceChildren();container.hidden=false;
+  const top=el('div','result-top');top.append(el('span',`result-tag${result.solved?'':' review'}`,result.solved?'✓ Decision correct':'↺ Review decision'),el('strong','',`${result.score}/100`));container.append(top);
+  container.append(el('h3','result-heading','Clinical case review'));
+  const your=el('p','result-text',`Initial decision: ${labelDecision(game.initialChoice)}. Expected: ${labelDecision(c.disposition)}.`);container.append(your);
+  if(c.followup){
+    const outcome=game.stage===2?`Final decision: ${labelDecision(game.finalChoice)}. Expected: ${labelDecision(c.finalDisposition)}.`:'The additional assessment pathway was not opened. Replay the case and select Further assessment required to review the additional documentation.';
+    container.append(el('p','result-text',outcome));
+  }
+  container.append(el('p','result-text',c.rationale));
+  if(game.stage===2&&c.finalRationale)container.append(el('p','result-text',c.finalRationale));
+  const hint=el('div','result-hint');hint.append(el('strong','',`Score breakdown: clinical decision ${result.score-result.evidence.score}/60 · flagged evidence ${result.evidence.score}/40`),el('p','','Flags are scored for identifying documented relevant findings without flagging every item. Correct dispositions are required for a fully correct case.'));container.append(hint);
+  const heading=el('h4','result-heading','Teaching points');heading.style.fontSize='14px';container.append(heading);
+  const bullets=el('ul','result-panel-points');c.points.forEach(p=>bullets.append(el('li','',p)));container.append(bullets);
+  const details=el('details','result-details');const sum=el('summary','',`Review key findings (${result.evidence.tp}/${result.evidence.correctCount} identified)`);details.append(sum);
+  const list=el('ul','');result.evidence.all.forEach(item=>list.append(el('li','',`${result.evidence.flagged.has(item.id)?'✓':'○'} ${item.label}: ${item.value}`)));details.append(list);
+  const extras=result.evidence.flagged.size-result.evidence.tp;
+  details.append(el('p','',`${extras} additional flagged item${extras===1?'':'s'} not scored as key findings. These may still be clinically meaningful context.`));container.append(details);
+  container.append(el('p','result-text','Educational simulation using the project owner’s draft criteria. Final clinical standards, local scope and case-specific recommendations require independent review.'));
+}
+function nextCase(){if(!game)return;const idx=CHART_CASES.indexOf(game.data);if(idx<CHART_CASES.length-1)openCase(CHART_CASES[idx+1].id);else returnToLibrary();}
+function returnToLibrary(){renderLibrary();showScreen('library');}
+function populateFramework(){
+  $('framework-title').textContent=CHART_FRAMEWORK.title;
+  $('framework-criteria').replaceChildren(...CHART_FRAMEWORK.criteria.map(t=>el('li','',t)));
+  $('framework-low-risk').replaceChildren(...CHART_FRAMEWORK.lowRisk.map(t=>el('li','',t)));
+}
+function openReset(){resetReturnFocus=document.activeElement;$('reset-dialog').hidden=false;$('cancel-reset').focus();}
+function closeReset(){ $('reset-dialog').hidden=true;resetReturnFocus?.focus(); }
+$('nav-library').addEventListener('click',returnToLibrary);
+$('nav-framework').addEventListener('click',()=>{lastScreen=$('game-screen').hidden?'library':'game';showScreen('standards');});
+$('standards-back').addEventListener('click',()=>{if(lastScreen==='game'&&game){showScreen('game');renderDecision();}else returnToLibrary();});
+$('nav-reset').addEventListener('click',openReset);
+$('cancel-reset').addEventListener('click',closeReset);
+$('confirm-reset').addEventListener('click',()=>{records={};saveRecords();closeReset();returnToLibrary();});
+$('reset-dialog').addEventListener('click',e=>{if(e.target===$('reset-dialog'))closeReset();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('reset-dialog').hidden)closeReset();});
+$('back-to-library').addEventListener('click',returnToLibrary);
+$('restart-case').addEventListener('click',()=>{if(game)openCase(game.data.id);});
+$('next-case').addEventListener('click',nextCase);
+$('submit-btn').addEventListener('click',submitDecision);
+document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{currentFilter=b.dataset.filter;renderLibrary();}));
+populateFramework();renderLibrary();showScreen('library');
+
+</script>
+</body>
+</html>
