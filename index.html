@@ -67,7 +67,7 @@
           <div class="chart-head"><div><p class="section-eyebrow">CHART REVIEW</p><h2 id="chart-title">Clinical record</h2></div><div class="view-counter" id="tab-progress">1/5 sections reviewed</div></div>
           <div id="tab-bar" class="tab-bar" role="tablist" aria-label="Patient chart sections"></div>
           <div id="chart-body" class="chart-body" role="tabpanel" tabindex="0" aria-live="polite"></div>
-          <div class="chart-footer"><span aria-hidden="true">⚑</span> Flag findings that influenced your decision. Flags affect your score, but not your ability to submit.</div>
+          <div class="chart-footer"><span aria-hidden="true">⚑</span> Flag findings that influenced your decision. Key findings earn points; extra flags don’t add or subtract points. You can submit without flagging.</div>
         </section>
         <aside class="decision-card" aria-labelledby="decision-title">
           <p class="section-eyebrow" id="decision-eyebrow">CLINICAL DECISION · STAGE 1</p><h2 id="decision-title">Make the call</h2>
@@ -393,9 +393,8 @@ function evidenceReport(){
   if(game.stage===2&&game.data.followup)game.data.followup.forEach(([label,value,key],i)=>{if(key)all.push({id:`followup:${i}`,label,value});});
   const flagged=new Set(game.flagged);const expected=all.map(item=>item.id);
   const tp=expected.filter(id=>flagged.has(id)).length;
-  const precision=flagged.size?tp/flagged.size:0;const recall=expected.length?tp/expected.length:0;
-  const f1=precision+recall?2*precision*recall/(precision+recall):0;
-  return {all,flagged,tp,correctCount:expected.length,score:Math.round(40*f1)};
+  const score=expected.length?Math.round(40*tp/expected.length):0;
+  return {all,flagged,tp,correctCount:expected.length,score};
 }
 function computeScore(){
   const initialCorrect=game.initialChoice===game.data.disposition;
@@ -410,7 +409,7 @@ function finishCase(){
   const result=computeScore();game.score=result;
   const saved=records[game.data.id]||{};
   records[game.data.id]={...saved,started:true,completed:true,attempts:(saved.attempts||0)+1,bestScore:Math.max(result.score,saved.bestScore||0),lastScore:result.score,everCorrect:Boolean(saved.everCorrect||result.solved)};
-  saveRecords();renderDecision();
+  saveRecords();renderChart(game.tab);renderDecision();
   $('results-panel').scrollIntoView({behavior:'smooth',block:'nearest'});
 }
 function labelDecision(id){return PATHWAYS.find(x=>x.id===id)?.title||'No answer submitted';}
@@ -425,7 +424,7 @@ function renderResults(){
   }
   container.append(el('p','result-text',c.rationale));
   if(game.stage===2&&c.finalRationale)container.append(el('p','result-text',c.finalRationale));
-  const hint=el('div','result-hint');hint.append(el('strong','',`Score breakdown: clinical decision ${result.score-result.evidence.score}/60 · flagged evidence ${result.evidence.score}/40`),el('p','','Flags are scored for identifying documented relevant findings without flagging every item. Correct dispositions are required for a fully correct case.'));container.append(hint);
+  const hint=el('div','result-hint');hint.append(el('strong','',`Score breakdown: clinical decision ${result.score-result.evidence.score}/60 · flagged evidence ${result.evidence.score}/40`),el('p','','Evidence points reflect the share of this case’s key findings you flagged. Other flags don’t change your score.'));container.append(hint);
   const heading=el('h4','result-heading','Teaching points');heading.style.fontSize='14px';container.append(heading);
   const bullets=el('ul','result-panel-points');c.points.forEach(p=>bullets.append(el('li','',p)));container.append(bullets);
   const details=el('details','result-details');const sum=el('summary','',`Review key findings (${result.evidence.tp}/${result.evidence.correctCount} identified)`);details.append(sum);
