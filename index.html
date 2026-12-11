@@ -18,6 +18,7 @@
 @media(max-width:670px){.topbar{padding:14px 16px;align-items:flex-start;flex-direction:column}.brand-name strong{font-size:25px}.logo-mark{height:54px;width:55px}.logo-mark svg{height:48px;width:48px}.topnav{width:100%;gap:4px}.nav-link{font-size:12px;padding:9px 8px}.hero{padding:31px 18px}.hero h1{font-size:39px}.main-inner{padding:27px 14px 50px}.library-heading{align-items:start}.case-list{grid-template-columns:1fr}.case-item{padding:15px}.case-index{height:44px;width:43px}.case-middle h3{font-size:15px}.game-toolbar{padding:18px 15px 12px}.patient-strip{margin:0 12px 14px;padding:14px;flex-wrap:wrap}.patient-avatar{height:52px;flex-basis:52px}.patient-ident h1{font-size:21px}.patient-meta{font-size:12px}.visit-type{width:100%;text-align:left;border-top:1px solid var(--line);padding-top:10px}.workspace-grid{padding:0 12px 24px}.chart-head{padding:17px 15px}.chart-head h2{font-size:19px}.view-counter{font-size:10px}.chart-body{padding:17px 12px;min-height:320px}.record-entry{grid-template-columns:minmax(0,1fr) auto;row-gap:5px;padding:12px 10px}.record-label{grid-column:1/2;font-size:11px}.record-value{grid-column:1/2;grid-row:2;font-size:13px}.flag-btn{grid-column:2;grid-row:1/3;align-self:center}.decision-card{padding:18px}.chart-footer{padding:12px 14px}.patient-fiction{font-size:9px}.case-number{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
 
+.random-case-btn{display:inline-block;margin:4px 0 16px;padding:11px 20px;border:0;border-radius:999px;background:var(--orange);color:var(--navy);font-weight:700}.random-case-btn:hover{filter:brightness(1.05)}
 </style>
 
 
@@ -46,11 +47,12 @@
           <div class="hero-kicker">BIRTH-SETTING DECISIONS · V1.0</div>
           <h1>Read the record.<br><span>Make the call.</span></h1>
           <p>Practice reading simulated maternity charts. Review five clinical sections, flag the findings that matter, and decide what comes next.</p>
-          <div class="hero-tags"><span>15 fictional patients</span><span>3 clinical pathways</span><span>Self-paced</span></div>
+          <button type="button" id="random-case" class="random-case-btn">Start a random case →</button>
+          <div class="hero-tags"><span id="case-total-tag">50 fictional patients</span><span>3 clinical pathways</span><span>Self-paced</span></div>
         </div>
         <div class="hero-aside" aria-label="Your game progress">
           <p class="eyebrow">YOUR PROGRESS</p>
-          <div class="hero-count"><span id="cases-done">0</span><span> / 15 cases completed</span></div>
+          <div class="hero-count"><span id="cases-done">0</span><span> / <span id="cases-total">50</span> cases completed</span></div>
           <div class="progress-track"><div id="library-progress-bar" class="progress-fill"></div></div>
           <div class="hero-stats"><div><strong id="stat-attempts">0</strong><small>Attempts</small></div><div><strong id="stat-average">—</strong><small>Best avg. score</small></div></div>
           <p class="save-note">Progress is saved on this device when browser storage is available.</p>
@@ -99,225 +101,10 @@
   <footer class="site-footer"><span>© Chart Call · An educational simulation</span><span>Made for learning, not clinical decision support.</span></footer>
 </div>
 <div class="dialog-backdrop" id="reset-dialog" hidden><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="reset-title" aria-describedby="reset-description"><h2 id="reset-title">Reset saved progress?</h2><p id="reset-description">This clears completed cases and scores stored in this browser. The game and patient charts remain available.</p><div class="dialog-actions"><button id="cancel-reset" type="button" class="soft-btn">Cancel</button><button id="confirm-reset" type="button" class="danger-btn">Clear progress</button></div></div></div>
-<script>
-/* Chart Call — fictional, developer-authored teaching cases.
-   Clinical rulings are provisional game decisions based on the user's DRAFT
-   framework, not a validated clinical standard. Expert review required. */
-'use strict';
-const CHART_CASES = [
-  {
-    id:'001', name:'Morgan Rivera', age:29, gravida:'G2P1001', ga:'35w4d', encounter:'Prenatal planning', disposition:'refer',
-    rationale:'The ultrasound documents complete placenta previa. The absence of bleeding does not remove the risk associated with placental coverage of the internal cervical os. This fictional patient requires obstetric assessment and hospital birth planning.',
-    points:['Complete placenta previa is documented in the ultrasound report.','No current bleeding does not establish that planned home birth is appropriate.','Clearly communicate the need for obstetric evaluation while respecting the patient’s preferences.'],
-    tabs:{
-      overview:[['Visit reason','Birth setting consultation'],['Current gestational age','35 weeks 4 days'],['Fetal movement','Usual pattern'],['Current symptoms','No bleeding, contractions, or fluid leakage'],['Birth preference','Home birth if clinically appropriate']],
-      history:[['Obstetric history','Prior uncomplicated term spontaneous vaginal birth'],['Chronic conditions','None reported'],['Uterine surgery','None'],['Medications','Prenatal vitamin, oral iron']],
-      prenatal:[['Blood pressure','112/70 mmHg'],['Pulse','82 bpm'],['Fetal heart rate','142 bpm'],['Presentation','Cephalic'],['Placental imaging','Formal scan available in Labs']],
-      labs:[['Blood type','O positive'],['Hemoglobin','11.4 g/dL'],['Glucose screening','Within screening range'],['Ultrasound, 35w1d','Complete placenta previa; placental tissue covers internal cervical os',true],['Imaging plan','Obstetric review recommended',true]],
-      notes:[['Patient comment','I haven’t had any bleeding. Can I still plan a home birth?'],['Midwife documentation','Ultrasound report received; birth-setting discussion scheduled'],['Transfer planning','No hospital delivery plan documented yet']]
-    }
-  },
-  {
-    id:'002', name:'Elena Brooks', age:27, gravida:'G2P1001', ga:'38w2d', encounter:'Prenatal planning', disposition:'home',
-    rationale:'The available records describe a singleton, cephalic pregnancy at term, reassuring maternal and fetal assessments, and no recorded medical or obstetric complication. Under this simplified educational framework, continued out-of-hospital birth planning is supported, with ongoing reassessment.',
-    points:['Normal findings across the full chart matter more than any single measurement.','Confirm term gestation, singleton cephalic presentation, uncomplicated history, and routine screening.','Eligibility can change; continued assessment and a transfer plan remain essential.'],
-    tabs:{
-      overview:[['Gestational age','38 weeks 2 days',true],['Fetal movement','Usual pattern'],['Symptoms','No bleeding, fluid loss, headaches or visual changes'],['Birth preference','Planned home birth']],
-      history:[['Obstetric history','One uncomplicated term spontaneous vaginal delivery'],['Medical history','No known chronic conditions',true],['Uterine surgery','None'],['Current medications','Prenatal vitamin']],
-      prenatal:[['Blood pressure','110/68 mmHg'],['Pulse','78 bpm'],['Fetal heart rate','138 bpm'],['Presentation','Vertex on current assessment',true],['Growth','Appropriate for dates']],
-      labs:[['Blood type','A positive'],['Hemoglobin','12.0 g/dL'],['Diabetes screen','Negative'],['GBS screen','Negative'],['Ultrasound','Singleton fetus; posterior placenta clear of os; growth appropriate',true]],
-      notes:[['Informed choice','Birth-setting options and possible need for transfer discussed'],['Emergency plan','Transport contact, transfer facility and route documented',true],['Prenatal course','No complications identified during routine visits']]
-    }
-  },
-  {
-    id:'003', name:'Talia Nguyen', age:33, gravida:'G1P0000', ga:'36w1d', encounter:'Prenatal assessment', disposition:'refer',
-    rationale:'Two severe-range systolic readings together with persistent headache and visual symptoms require immediate higher-level evaluation. This is not a situation in which missing laboratory results should delay urgent assessment.',
-    points:['Repeated systolic blood pressure readings exceed severe-range thresholds.','Headache and new visual disturbances are additional warning signs.','Arrange urgent evaluation and appropriate transport/receiving-facility communication rather than routine follow-up.'],
-    tabs:{
-      overview:[['Reason for visit','Unscheduled assessment for headache'],['Gestational age','36 weeks 1 day'],['Fetal movement','Present'],['Patient question','Can I go home and check again tomorrow?']],
-      history:[['Gravidity','First pregnancy'],['Previous high blood pressure','No known history'],['Surgery','Appendectomy'],['Medications','Prenatal vitamin']],
-      prenatal:[['Initial BP','166/108 mmHg',true],['Repeat BP','164/106 mmHg',true],['Pulse','96 bpm'],['Symptoms','Persistent headache; new visual spots',true],['Fetal heart rate','148 bpm']],
-      labs:[['Blood type','B positive'],['Last hemoglobin','11.7 g/dL'],['Urine protein','Not yet resulted'],['Platelets / creatinine / liver enzymes','Not yet resulted'],['Prior scan','Singleton cephalic fetus; placenta clear of os']],
-      notes:[['Nursing note','Headache has persisted since morning'],['Patient preference','Would prefer to avoid hospital visit'],['Disposition pending','Provider reviewing assessment and next steps']]
-    }
-  },
-  {
-    id:'004', name:'Sofia Martinez', age:31, gravida:'G3P2002', ga:'39w0d', encounter:'Labor assessment', disposition:'refer',
-    rationale:'The patient is in labor and breech presentation is confirmed. The draft Chart Call framework requires vertex presentation at the beginning of labor, so this scenario calls for hospital-based assessment and planning.',
-    points:['Current presentation is confirmed breech, not vertex.','Presentation at the start of labor—not only a prior prenatal scan—is relevant to this case.','Discuss an appropriate and timely hospital evaluation and communication plan.'],
-    tabs:{
-      overview:[['Arrival reason','Regular contractions beginning three hours ago'],['Gestational age','39 weeks 0 days'],['Membrane status','Intact by patient report'],['Fetal movement','Normal'],['Preferred birth setting','Home birth']],
-      history:[['Prior births','Two uncomplicated term vaginal births'],['Chronic conditions','None'],['Uterine surgery','None'],['Medication','Prenatal vitamin']],
-      prenatal:[['Blood pressure','116/72 mmHg'],['Pulse','88 bpm'],['Fetal heart rate','140 bpm'],['Contractions','Regular, 4–5 minutes apart'],['Presentation on assessment','Non-cephalic; bedside scan ordered']],
-      labs:[['Earlier screening','Routine prenatal laboratory results without complications'],['Placenta on prior scan','Posterior, no previa'],['Bedside ultrasound today','Singleton fetus; frank breech presentation confirmed',true],['Amniotic fluid','Adequate by limited scan']],
-      notes:[['Labor note','Spontaneous contractions ongoing; patient remains comfortable between them'],['Decision point','Birth setting is being reassessed at beginning of labor',true],['Patient question','Can the baby still be born at home?']]
-    }
-  },
-  {
-    id:'005', name:'Keira Patel', age:30, gravida:'G2P1001', ga:'38w1d', encounter:'Prenatal planning', disposition:'further', finalDisposition:'home',
-    rationale:'The initial record notes thyroid disease but does not establish its current status. The conservative educational choice is to obtain the missing assessment rather than automatically treating the diagnosis as exclusionary.',
-    finalRationale:'Additional records document current thyroid monitoring, stable treatment, and consultation without other identified risks. In this fictional case, individualized review supports continued planning. The developer’s draft framework does not establish a universal rule for thyroid conditions.',
-    points:['A chronic diagnosis alone should not substitute for an individualized evaluation.','Missing current management information is a reason to request more documentation.','Reassess the complete pregnancy record after the additional information is available.'],
-    tabs:{
-      overview:[['Gestation','38 weeks 1 day'],['Current symptoms','No concerning pregnancy symptoms'],['Fetal movement','Usual pattern'],['Birth preference','Home birth']],
-      history:[['Past obstetric history','Uncomplicated term vaginal birth'],['Chronic condition','Hypothyroidism treated with levothyroxine',true],['Surgery','None'],['Current medication','Levothyroxine and prenatal vitamin']],
-      prenatal:[['Blood pressure','114/70 mmHg'],['Fetal heart rate','136 bpm'],['Presentation','Vertex'],['Growth','Appropriate for dates']],
-      labs:[['Hemoglobin','12.2 g/dL'],['Gestational diabetes screening','Negative'],['Ultrasound','Singleton fetus; normal growth and placental appearance'],['Most recent thyroid tests','Not in transferred chart',true]],
-      notes:[['Previous care','Patient transferred from a different prenatal practice'],['Follow-up question','Endocrinology documentation has been requested'],['Patient statement','My medication dose has not changed lately']]
-    },
-    followup:[['Records received','Recent endocrinology summary and laboratory report'],['TSH','1.8 mIU/L on current treatment',true],['Free T4','Within laboratory reference range'],['Consultation','Treating clinician documents stable management; no additional pregnancy-specific restrictions identified',true],['Other assessment','No new maternal or fetal concerns identified']]
-  },
-  {
-    id:'006', name:'Naomi Carter', age:32, gravida:'G1P0000', ga:'37w4d', encounter:'Prenatal planning', disposition:'further', finalDisposition:'refer',
-    rationale:'A recent gestational diabetes diagnosis is noted, but glycemic monitoring, management needs, and follow-up information are missing. More assessment is needed before a birth-setting determination.',
-    finalRationale:'The newly provided results show ongoing above-target glucose values and a documented recommendation to start medication, making this a pregnancy complication requiring higher-level planning under the draft framework.',
-    points:['A diagnosis with missing treatment and monitoring details needs follow-up.','The initial record cannot establish whether the condition is adequately assessed or controlled.','New results can change the birth-setting recommendation.'],
-    tabs:{
-      overview:[['Gestational age','37 weeks 4 days'],['Birth preference','Home birth'],['Fetal movement','Usual pattern'],['Reported symptoms','No acute concerns']],
-      history:[['Prior pregnancies','None'],['Chronic disease','None documented before pregnancy'],['Surgery','None'],['Current medication','Prenatal vitamin']],
-      prenatal:[['Blood pressure','118/74 mmHg'],['Fetal heart rate','144 bpm'],['Presentation','Cephalic'],['Growth','Recent assessment planned']],
-      labs:[['Glucose testing','Gestational diabetes diagnosed two weeks earlier',true],['Home glucose log','Not included with available chart',true],['Recent fetal assessment','Not uploaded'],['Blood count','No significant abnormalities reported']],
-      notes:[['Prior midwife note','Patient says nutrition counseling has begun'],['Requested records','Glucose log and treatment recommendations requested'],['Birth planning','Eligibility not yet finalized']]
-    },
-    followup:[['Glucose log','Repeated fasting and postprandial results above the treating clinician’s targets',true],['Management note','Medication initiation recommended by diabetes care team',true],['Ultrasound report','Estimated growth above average for dates'],['Consultation','Hospital-based obstetric planning recommended for this scenario',true]]
-  },
-  {
-    id:'007', name:'Avery Hall', age:38, gravida:'G2P1001', ga:'39w0d', encounter:'Prenatal planning', disposition:'further', finalDisposition:'home',
-    rationale:'Maternal age is a consideration under the draft framework, but you specified that age alone is not an automatic exclusion. The record lacks the individualized review needed for this decision.',
-    finalRationale:'The additional review finds no other pregnancy-specific complication and documents an individualized consultation. Under this provisional educational scenario, continued out-of-hospital planning is supported with ongoing reassessment.',
-    points:['Maternal age should not be used as a stand-alone automatic exclusion in this game.','Acknowledge what has and has not been assessed.','Document individualized assessment rather than assuming eligibility or ineligibility.'],
-    tabs:{
-      overview:[['Gestational age','39 weeks 0 days'],['Pregnancy','Singleton'],['Birth preference','Planned home birth'],['Symptoms','No concerning symptoms reported']],
-      history:[['Age','38 years',true],['Prior birth','One uncomplicated term vaginal delivery'],['Medical history','No chronic conditions'],['Uterine surgery','None']],
-      prenatal:[['Blood pressure','112/72 mmHg'],['Fetal heart rate','142 bpm'],['Presentation','Cephalic'],['Growth','Appropriate for dates']],
-      labs:[['Diabetes testing','Negative'],['Hemoglobin','12.3 g/dL'],['Anatomy scan','No anomalies reported'],['Placenta','Away from cervical os']],
-      notes:[['Chart transfer','Individualized age-related risk review not attached',true],['Patient comment','I want to understand whether age changes the plan'],['Care plan','Consultation documentation requested']]
-    },
-    followup:[['Consultation note','Individualized review completed; no additional pregnancy-specific risk factors identified',true],['Recent fetal assessment','Reassuring per documented clinical assessment',true],['Follow-up plan','Continue surveillance and revisit setting if risk status changes']]
-  },
-  {
-    id:'008', name:'Priya Shah', age:27, gravida:'G1P0000', ga:'38w0d', encounter:'Prenatal planning', disposition:'further', finalDisposition:'refer',
-    rationale:'The prenatal record raises a possible fetal growth concern, but the current ultrasound and Doppler report are unavailable. Further assessment is required instead of guessing from an incomplete chart.',
-    finalRationale:'New imaging documents markedly restricted fetal growth and an abnormal Doppler assessment. That finding is incompatible with treating this pregnancy as routinely low-risk under the draft framework and calls for hospital-based obstetric planning.',
-    points:['An unclear growth trajectory warrants retrieval of the missing information.','Growth and placental function are part of the draft eligibility framework.','A new diagnostic result may move the patient from assessment to referral.'],
-    tabs:{
-      overview:[['Gestation','38 weeks 0 days'],['Birth preference','Home birth'],['Fetal movement','Present by patient report'],['Symptoms','No bleeding or contractions']],
-      history:[['Past pregnancies','None'],['Chronic conditions','None'],['Surgical history','None'],['Medications','Prenatal vitamin']],
-      prenatal:[['Blood pressure','108/66 mmHg'],['Fetal heart rate','140 bpm'],['Presentation','Vertex'],['Fundal height','Smaller than expected at previous two visits',true]],
-      labs:[['Routine blood tests','Within recorded reference ranges'],['Diabetes screening','Negative'],['Earlier anatomy scan','Normal anatomy and placental position'],['Repeat growth scan','Performed yesterday; report not in chart',true]],
-      notes:[['Midwife request','Obtain formal ultrasound measurements and Doppler findings'],['Patient comment','Baby has always measured a little small'],['Assessment status','Birth-setting recommendation deferred']]
-    },
-    followup:[['Formal ultrasound','Estimated fetal weight below third percentile',true],['Umbilical artery Doppler','Abnormal resistance documented',true],['Radiology impression','Fetal growth restriction; obstetric assessment recommended',true]]
-  },
-  {
-    id:'009', name:'Iris Okafor', age:30, gravida:'G2P1001', ga:'37w2d', encounter:'Prenatal planning', disposition:'refer',
-    rationale:'Current imaging confirms a twin gestation. The draft Chart Call framework specifies singleton gestation for out-of-hospital birth eligibility, so these findings call for higher-level birth planning.',
-    points:['The current pregnancy is multifetal, not singleton.','The fetal presentations do not override the singleton criterion in the draft framework.','Coordinate individualized obstetric birth planning.'],
-    tabs:{
-      overview:[['Gestational age','37 weeks 2 days'],['Patient preference','Would like to deliver at home'],['Current symptoms','No bleeding or fluid loss'],['Movement','Both fetuses active by report']],
-      history:[['Prior pregnancy','One uncomplicated term vaginal birth'],['Chronic disease','None reported'],['Surgical history','No uterine surgery']],
-      prenatal:[['Blood pressure','118/70 mmHg'],['Fetal heart tones','A: 138 bpm · B: 146 bpm',true],['Fundal height','Greater than expected for singleton'],['Fetal positions','See current scan']],
-      labs:[['Ultrasound report','Two viable fetuses in current pregnancy',true],['Fetus A','Cephalic'],['Fetus B','Cephalic'],['Placental assessment','Diamniotic twin pregnancy documented']],
-      notes:[['Counseling request','Patient asks whether both head-down presentations change eligibility'],['Midwife plan','Review setting and specialist consultation options']]
-    }
-  },
-  {
-    id:'010', name:'Rowan Ellis', age:25, gravida:'G1P0000', ga:'39w3d', encounter:'Labor assessment', disposition:'home',
-    rationale:'The patient has spontaneous term labor, documented vertex presentation, a singleton pregnancy, and stable maternal/fetal findings in the available record. Under the simplified educational framework, continued planned out-of-hospital care is supported with reassessment throughout labor.',
-    points:['Term spontaneous labor and vertex presentation are documented.','Current maternal and fetal assessments are reassuring.','The care team must continue monitoring and be prepared to transfer if risk status changes.'],
-    tabs:{
-      overview:[['Presentation reason','Spontaneous contractions began approximately six hours ago',true],['Gestation','39 weeks 3 days',true],['Movement','Usual pattern'],['Fluid loss','None reported']],
-      history:[['Past pregnancies','First pregnancy'],['Medical history','No chronic maternal conditions'],['Surgical history','No uterine surgery'],['Pregnancy course','No complications recorded']],
-      prenatal:[['BP / pulse','112/68 mmHg · 84 bpm',true],['Temperature','36.7°C'],['Fetal heart rate','Baseline 135 bpm on documented assessment',true],['Presentation','Vertex confirmed at admission',true],['Contractions','Regular; labor underway']],
-      labs:[['Blood type','O positive'],['Hemoglobin','12.0 g/dL'],['Diabetes screen','Negative'],['GBS screen','Negative'],['Growth / placenta','Singleton appropriate growth; placenta clear of os']],
-      notes:[['Labor assessment','Patient comfortable between contractions; coping and hydration acceptable'],['Transport readiness','Emergency transfer plan reviewed and available',true],['Ongoing observation','Maternal/fetal reassessment planned throughout labor']]
-    }
-  },
-  {
-    id:'011', name:'Hannah Morales', age:31, gravida:'G3P2002', ga:'37w5d', encounter:'Prenatal planning', disposition:'home',
-    rationale:'This fictional patient is a healthy multipara at term with a singleton, cephalic fetus, reassuring maternal and fetal assessments, normal labs, and two prior uncomplicated term vaginal births. Under the draft Chart Call framework, continued out-of-hospital birth planning is supported with ongoing reassessment.',
-    points:['Term singleton pregnancy in cephalic presentation with normal vital signs.','Two prior uncomplicated term vaginal births and no chronic medical conditions.','Normal hemoglobin, negative GBS screen, and placenta clear of the cervical os.'],
-    tabs:{
-      overview:[['Visit reason','Routine 37-week prenatal visit'],['Current gestational age','37 weeks 5 days',true],['Fetal movement','Active and consistent'],['Current symptoms','Mild low back ache; no bleeding, contractions, or fluid leakage'],['Birth preference','Planned home birth with partner and doula']],
-      history:[['Obstetric history','Two prior uncomplicated term spontaneous vaginal births',true],['Chronic conditions','None reported'],['Uterine surgery','None'],['Medications','Prenatal vitamin']],
-      prenatal:[['Blood pressure','110/68 mmHg'],['Pulse','76 bpm'],['Fetal heart rate','140 bpm'],['Presentation','Cephalic, engaged',true],['Fundal height','37 cm']],
-      labs:[['Blood type','A positive'],['Hemoglobin','12.1 g/dL'],['Glucose screening','Within screening range'],['GBS culture (36w2d)','Negative'],['Anatomy ultrasound (20w)','Anterior placenta, >4 cm from internal os']],
-      notes:[['Patient comment','We have our birth supplies ready and reviewed our hospital transfer route.'],['Midwife documentation','Reassuring maternal-fetal status; home birth kit and transfer plan verified'],['Transfer planning','Nearest hospital 12 minutes away']]
-    }
-  },
-  {
-    id:'012', name:'Chloe Bennett', age:26, gravida:'G1P0000', ga:'39w0d', encounter:'Prenatal planning', disposition:'home',
-    rationale:'This fictional nulliparous patient is at term with a singleton cephalic fetus, normal blood pressure, reassuring fetal heart rate, and unremarkable labs. Under the draft Chart Call framework, continued out-of-hospital birth planning is supported with routine intrapartum reassessment.',
-    points:['Term gestation (39w0d) with singleton cephalic presentation and reassuring fetal status.','Normotensive with normal prenatal screening and no medical or obstetric contraindications.','Nulliparity alone is not a contraindication to out-of-hospital birth when low-risk criteria are met.'],
-    tabs:{
-      overview:[['Visit reason','39-week prenatal check'],['Current gestational age','39 weeks 0 days',true],['Fetal movement','Reassuring daily kick counts'],['Current symptoms','Occasional Braxton Hicks contractions; no warning signs'],['Birth preference','Planned home birth']],
-      history:[['Obstetric history','Nulliparous (G1P0000)'],['Chronic conditions','None reported'],['Uterine surgery','None'],['Medications','Prenatal vitamin, vitamin D']],
-      prenatal:[['Blood pressure','114/72 mmHg'],['Pulse','78 bpm'],['Fetal heart rate','138 bpm'],['Presentation','Cephalic',true],['Fundal height','39 cm']],
-      labs:[['Blood type','O positive'],['Hemoglobin','11.8 g/dL'],['Glucose screening','Within screening range'],['GBS culture (36w4d)','Negative'],['Ultrasound (20w)','Fundal placenta, normal anatomy']],
-      notes:[['Patient comment','Feeling ready and excited for labor to start naturally.'],['Midwife documentation','Low-risk term pregnancy; reviewed labor signs and when to call'],['Transfer planning','Documented hospital transfer plan on file']]
-    }
-  },
-  {
-    id:'013', name:'Danielle Hayes', age:32, gravida:'G2P1001', ga:'36w4d', encounter:'Prenatal planning', disposition:'refer',
-    rationale:'The operative report documents a prior classical (vertical) cesarean uterine incision, which carries a significantly elevated risk of uterine rupture during labor. Under the draft Chart Call framework, a vertical uterine incision is an exclusionary complex obstetric history requiring referral to a higher level of care for hospital birth planning.',
-    points:['Prior cesarean delivery involved a classical (vertical) uterine incision.','Vertical uterine incisions carry high uterine rupture risk and are outside low-risk out-of-hospital criteria.','Refer to a higher level of care for obstetric management and scheduled hospital delivery planning.'],
-    tabs:{
-      overview:[['Visit reason','Birth-setting consultation'],['Current gestational age','36 weeks 4 days'],['Fetal movement','Usual active pattern'],['Current symptoms','No contractions, bleeding, or fluid leakage'],['Birth preference','Hoping for a home VBAC']],
-      history:[['Obstetric history','Prior preterm cesarean at 29w for breech presentation'],['Chronic conditions','None reported'],['Uterine surgery','Classical (vertical) uterine incision confirmed on prior operative report',true],['Medications','Prenatal vitamin']],
-      prenatal:[['Blood pressure','116/74 mmHg'],['Pulse','80 bpm'],['Fetal heart rate','142 bpm'],['Presentation','Cephalic'],['Fundal height','36 cm']],
-      labs:[['Blood type','A positive'],['Hemoglobin','11.7 g/dL'],['Glucose screening','Within screening range'],['Ultrasound (20w)','Posterior placenta, no previa'],['Operative record review','Vertical fundal uterine scar documented',true]],
-      notes:[['Patient comment','My last surgery was five years ago and healed well—can I try a home birth this time?'],['Midwife documentation','Reviewed prior operative report confirming classical incision; discussed uterine rupture risk'],['Transfer planning','Obstetric referral needed for hospital delivery planning']]
-    }
-  },
-  {
-    id:'014', name:'Lydia Kim', age:28, gravida:'G2P1001', ga:'34w5d', encounter:'Labor triage', disposition:'refer',
-    rationale:'The patient is in active preterm labor at 34 weeks 5 days with regular painful contractions and documented cervical dilation. The draft Chart Call framework requires birth between 37 and 43 completed weeks, so active preterm labor requires immediate referral to a higher level of care for hospital and neonatal support.',
-    points:['Gestational age is 34 weeks 5 days, outside the 37–43 week term window.','Regular contractions every 4 minutes with cervical change (4 cm dilated, 80% effaced) confirm active preterm labor.','Immediate hospital transfer is required for obstetric management and neonatal care.'],
-    tabs:{
-      overview:[['Visit reason','Unscheduled triage for regular contractions'],['Current gestational age','34 weeks 5 days',true],['Fetal movement','Present between contractions'],['Current symptoms','Regular painful contractions every 4 minutes for the past 3 hours; membranes intact',true],['Birth preference','Had planned a home birth at term']],
-      history:[['Obstetric history','One prior uncomplicated term vaginal birth'],['Chronic conditions','None reported'],['Uterine surgery','None'],['Medications','Prenatal vitamin']],
-      prenatal:[['Blood pressure','118/74 mmHg'],['Pulse','86 bpm'],['Fetal heart rate','148 bpm'],['Presentation','Cephalic'],['Cervical exam','4 cm dilated, 80% effaced, -1 station',true]],
-      labs:[['Blood type','O positive'],['Hemoglobin','11.5 g/dL'],['Glucose screening','Within screening range'],['GBS culture','Not yet performed (preterm)'],['Ultrasound (20w)','Normal anatomy, posterior placenta']],
-      notes:[['Patient comment','These feel just like real labor contractions, even though I am five weeks early.'],['Midwife documentation','Active preterm labor at 34w5d; discussed immediate need for hospital and NICU capability'],['Transfer planning','Hospital labor & delivery notified for urgent transfer']]
-    }
-  },
-  {
-    id:'015', name:'Nadia Hassan', age:29, gravida:'G1P0000', ga:'36w2d', encounter:'Prenatal assessment', disposition:'refer',
-    rationale:'Intense palmar and plantar pruritus combined with markedly elevated serum total bile acids and transaminases confirms intrahepatic cholestasis of pregnancy (ICP). Because ICP carries an increased risk of stillbirth and requires obstetric management and timed hospital delivery, referral to a higher level of care is indicated.',
-    points:['Classic severe itching of the palms and soles without a rash, worse at night.','Serum total bile acids (58 µmol/L) and elevated AST/ALT confirm intrahepatic cholestasis of pregnancy.','Pregnancy-specific liver complication requires obstetric co-management, fetal surveillance, and hospital birth.'],
-    tabs:{
-      overview:[['Visit reason','Follow-up for lab results and severe itching'],['Current gestational age','36 weeks 2 days'],['Fetal movement','Usual pattern'],['Current symptoms','Intense itching on palms and soles, worse at night; no rash',true],['Birth preference','Had planned an out-of-hospital birth']],
-      history:[['Obstetric history','Nulliparous (G1P0000)'],['Chronic conditions','None prior to pregnancy'],['Uterine surgery','None'],['Medications','Prenatal vitamin']],
-      prenatal:[['Blood pressure','114/70 mmHg'],['Pulse','80 bpm'],['Fetal heart rate','140 bpm'],['Presentation','Cephalic'],['Skin exam','Excoriations on palms and soles; no primary rash']],
-      labs:[['Blood type','B positive'],['Hemoglobin','12.0 g/dL'],['Total serum bile acids','58 µmol/L (elevated)',true],['Liver enzymes','AST 84 U/L, ALT 96 U/L (elevated)',true],['Glucose screening','Within screening range']],
-      notes:[['Patient comment','The itching on my hands and feet keeps me awake all night.'],['Midwife documentation','Lab results confirm intrahepatic cholestasis of pregnancy; discussed fetal risks and need for obstetric care'],['Transfer planning','Initiating referral to higher level of care for obstetric management and hospital birth planning']]
-    }
-  }
-];
-
-const CHART_FRAMEWORK = {
-  title: 'Chart Call Clinical Framework for Out of Hospital Birth',
-  criteria: [
-    'Low risk pregnancy as defined by ACNM',
-    'Birth between 37 and 43 completed weeks of pregnancy (must deliver before 43 weeks and 6 days.',
-    'Labor must occur spontaneously before 43 weeks and 6 days.',
-    'Baby must be vertex at the beginning of labor.',
-    'Mother and baby must remain stable and low risk throughout labor.'
-  ],
-  lowRisk: [
-    'No chronic maternal medical conditions such as: hypertension, thyroid disease, diabetes, kidney disease, or autoimmune disease.',
-    'No complex obstetric history (e.g., recurrent preterm birth, cesarean section with vertical uterine incision, or recurrent miscarriage)',
-    'Singleton gestation',
-    'Normal fetal growth and placental function on routine assessment.',
-    'Maternal age within typical low-risk range (18-35 in most cases).',
-    'No current pregnancy-specific complications such as pre-eclampsia, gestational diabetes, or placental abnormalities (acreta, percreta, previa, etc).'
-  ]
-};
-
-</script>
+<script src="cases.js"></script>
 <script>
 'use strict';
-/* Chart Call: offline game engine. No external libraries, servers or trackers. */
+/* Chart Call: offline game engine. Cases load from cases.js. No external libraries, servers or trackers. */
 const $ = id => document.getElementById(id);
 const TAB_NAMES = {overview:'Overview',history:'History',prenatal:'Prenatal',labs:'Labs',notes:'Notes',followup:'New records'};
 const TAB_SUBTITLES = {overview:'Current pregnancy and encounter',history:'Medical and obstetric background',prenatal:'Maternal and fetal assessment',labs:'Laboratory and imaging findings',notes:'Clinical documentation',followup:'New information received after assessment request'};
@@ -346,7 +133,8 @@ function renderLibrary(){
   for(const c of CHART_CASES){const rec=records[c.id];if(rec?.completed){finished++;scores.push(rec.bestScore||0);}attempts+=rec?.attempts||0;total++;}
   $('cases-done').textContent=finished;$('stat-attempts').textContent=attempts;
   $('stat-average').textContent=scores.length?`${Math.round(scores.reduce((a,b)=>a+b,0)/scores.length)}%`:'—';
-  $('library-progress-bar').style.width=`${finished/total*100}%`;
+  $('library-progress-bar').style.width=`${total?finished/total*100:0}%`;
+  $('cases-total').textContent=total;$('case-total-tag').textContent=`${total} fictional patients`;
   document.querySelectorAll('[data-filter]').forEach(btn=>{const active=btn.dataset.filter===currentFilter;btn.classList.toggle('active',active);btn.setAttribute('aria-pressed',String(active));});
   const list=$('case-list');list.replaceChildren();
   let count=0;
@@ -366,6 +154,7 @@ function renderLibrary(){
 }
 function openCase(id){
   const data=CHART_CASES.find(c=>c.id===id);if(!data)return;
+  caseDeck=caseDeck.filter(x=>x!==id);
   records[id]={...(records[id]||{}),started:true};saveRecords();
   game={data,stage:1,selected:null,visited:new Set(),flagged:new Set(),tab:'overview',initialChoice:null,finalChoice:null,finished:false};
   $('case-number').textContent=`CASE ${data.id}`;$('patient-name').textContent=data.name;
@@ -439,7 +228,7 @@ function renderDecision(){
   $('submit-btn').hidden=finished;
   $('submit-btn').disabled=finished||!readyToDecide()||!game.selected;
   $('submit-btn').firstChild.textContent=game.stage===1?'Submit decision ':'Submit final decision ';
-  $('next-case').textContent=CHART_CASES.indexOf(game.data)===CHART_CASES.length-1?'All cases →':'Next case →';
+  $('next-case').textContent='Next case →';
   $('results-panel').hidden=!finished;
   if(finished)renderResults();
 }
@@ -507,7 +296,17 @@ function renderResults(){
   }
   container.append(el('p','result-text','Educational simulation using the project owner’s draft criteria. Final clinical standards, local scope and case-specific recommendations require independent review.'));
 }
-function nextCase(){if(!game)return;const idx=CHART_CASES.indexOf(game.data);if(idx<CHART_CASES.length-1)openCase(CHART_CASES[idx+1].id);else returnToLibrary();}
+/* Random case order: every case is shown once (in shuffled order) before any repeats. */
+let caseDeck=[];
+function shuffle(list){for(let i=list.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[list[i],list[j]]=[list[j],list[i]];}return list;}
+function drawRandomCaseId(excludeId){
+  if(!CHART_CASES.length)return null;
+  if(!caseDeck.length){caseDeck=shuffle(CHART_CASES.map(c=>c.id));if(caseDeck.length>1&&caseDeck[caseDeck.length-1]===excludeId)caseDeck.unshift(caseDeck.pop());}
+  const id=caseDeck.pop();
+  return id===excludeId&&CHART_CASES.length>1?drawRandomCaseId(excludeId):id;
+}
+function openRandomCase(){const id=drawRandomCaseId(game?.data?.id);if(id)openCase(id);}
+function nextCase(){openRandomCase();}
 function returnToLibrary(){renderLibrary();showScreen('library');}
 function populateFramework(){
   $('framework-title').textContent=CHART_FRAMEWORK.title;
@@ -529,7 +328,9 @@ $('restart-case').addEventListener('click',()=>{if(game)openCase(game.data.id);}
 $('next-case').addEventListener('click',nextCase);
 $('submit-btn').addEventListener('click',submitDecision);
 document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{currentFilter=b.dataset.filter;renderLibrary();}));
-populateFramework();renderLibrary();showScreen('library');
+populateFramework();renderLibrary();
+$('random-case').addEventListener('click',openRandomCase);
+if(CHART_CASES.length)openRandomCase();else showScreen('library');
 
 </script>
 </body>
